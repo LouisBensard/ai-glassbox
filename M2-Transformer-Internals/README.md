@@ -21,13 +21,11 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available(), tor
 
 Three hardware paths, all selected automatically by `train.py` (`--device` overrides):
 
-
-| Machine               | Install                                                        | Device printed | Precision     |
-| --------------------- | -------------------------------------------------------------- | -------------- | ------------- |
-| NVIDIA card           | torch from pytorch.org with the CUDA build matching the driver | `cuda`         | bf16 autocast |
-| Apple silicon (M1–M4) | `pip install torch` from PyPI — the Metal backend is included  | `mps`          | fp32          |
-| CPU only              | `pip install torch` from PyPI                                  | `cpu`          | fp32          |
-
+| Machine | Install | Device printed | Precision |
+|---|---|---|---|
+| NVIDIA card | torch from pytorch.org with the CUDA build matching the driver | `cuda` | bf16 autocast |
+| Apple silicon (M1–M4) | `pip install torch` from PyPI — the Metal backend is included | `mps` | fp32 |
+| CPU only | `pip install torch` from PyPI | `cpu` | fp32 |
 
 The container that executed everything below is the CPU path. The `mps` path was not
 executed here (no Apple hardware in the container); it differs from the CPU path in one
@@ -58,14 +56,13 @@ data.py         fetch URLs, synthetic corpus, streaming reader, token
                 streams, batches, unigram entropy                            §4, §10
 explore.py      Stage 0 corpus exploration                                   —
 prepare.py      Stage 1: train tokeniser, write train.bin / val.bin          §4
+backward.py     the backward pass written by hand (no autograd)              §10, backward-pass.md
 train.py        Stage 5–6: the training loop                                 §10
 tests/          one file per stage gate                                      —
 run_smoke.sh    the whole lab on synthetic data
 ```
 
 ---
-
-
 
 ## Stage 0 — Data
 
@@ -77,12 +74,10 @@ run_smoke.sh    the whole lab on synthetic data
 a 20M-parameter model can learn its grammar. Two files from the Hugging Face repository
 `roneneldan/TinyStories` (licence CDLA-Sharing-1.0):
 
-
-| file                           | size    | stories             |
-| ------------------------------ | ------- | ------------------- |
+| file | size | stories |
+|---|---|---|
 | `TinyStoriesV2-GPT4-train.txt` | 2.23 GB | ≈ 2.7M `[ESTIMATE]` |
-| `TinyStoriesV2-GPT4-valid.txt` | ≈ 22 MB | ≈ 27k `[ESTIMATE]`  |
-
+| `TinyStoriesV2-GPT4-valid.txt` | ≈ 22 MB | ≈ 27k `[ESTIMATE]` |
 
 Stories are separated by a line containing `<|endoftext|>`. Do not fetch the whole
 7.6 GB repository; only these two files are used.
@@ -136,8 +131,6 @@ in the millions, zero stories of length 0, and p95 story length under 1,000 word
 
 ---
 
-
-
 ## Stage 1 — Tokeniser
 
 **Purpose.** Learn the vocabulary from the corpus, inspect what it learned, and encode the
@@ -179,8 +172,6 @@ prints `roundtrip: True`.
 
 ---
 
-
-
 ## Stage 2 — Model forward pass and accounting
 
 **Purpose.** Build the model, push a dummy batch through it, check every shape, and check
@@ -219,8 +210,6 @@ tied and untied, multi-head and grouped-query, plus GPT-2 small to the last digi
 
 ---
 
-
-
 ## Stage 3 — Sampler
 
 **Purpose.** The levers of §6 on a fixed five-token distribution, before any model is
@@ -240,8 +229,6 @@ top-k = 2 land only on the two kept tokens.
 **Gate.** `5 passed`.
 
 ---
-
-
 
 ## Stage 4 — Cache: the success criterion
 
@@ -264,14 +251,35 @@ Overflowing the context raises.
 
 ---
 
-
-
 ## Stage 5 — Train the small configurations
 
 **Purpose.** Watch a loss curve on the smoke config in seconds, then train the 2M CPU
 configuration on the real corpus.
 
-**Files.** `train.py`, `data.py` (`get_batch`, `unigram_entropy`). Chapter §10.
+**Files.** `train.py`, `backward.py`, `data.py` (`get_batch`, `unigram_entropy`),
+`tests/test_backward.py`. Chapter §10 and the backward-pass companion doc.
+
+**The backward pass.** `train.py` computes the backward pass by hand by default:
+`backward.py` runs the forward pass while keeping what the backward pass needs, then
+every step of the backward doc, last step first, and writes each weight's correction
+into its `.grad` (`--backward manual`). `--backward autograd` uses PyTorch's
+`loss.backward()` instead. Check that the two agree before training:
+
+```bash
+python -m pytest tests/test_backward.py -q
+```
+
+Expected: `6 passed`. Each test compares the loss and every weight's correction against
+autograd for one model variant: multi-head, grouped-query, no rotary, no mask,
+post-norm, untied embeddings. Measured in-container: the largest difference is
+$4.6 \times 10^{-7}$ of the largest correction in the same weight, which is float32
+rounding. To read the backward pass, open `backward.py` beside the backward doc; the
+comments carry the doc's step numbers.
+
+Both settings train identically: on the smoke run below, every logged loss is the same
+to four decimals with `--backward autograd`. The hand-written version is slower on CPU
+(measured: 10% on `smoke`, 27% on `cpu2m`) and uses a little less memory (1.53 vs
+1.72 GB peak on `cpu2m` at 4,096 tokens per step). It was not measured on `mps`.
 
 **5a. Smoke, synthetic, one CPU core, ~15 s:**
 
@@ -284,17 +292,19 @@ Measured in-container:
 
 ```text
 train tokens 731,290  val tokens 36,269  unigram entropy 3.946 nats  ln(V) 6.238
-config smoke: B=64 x T=64 = 4,096 tokens/step, 300 steps = 1.2M tokens; lr 0.003, warmup 20, device cpu
-step     0  loss 6.2574  lr 1.50e-04  grad_norm 0.90  29,208 tok/s
-step    50  loss 3.0314  lr 2.92e-03  grad_norm 0.74  78,730 tok/s
-        val loss 1.1585  <- below unigram entropy
-step   150  loss 0.8174  lr 1.80e-03  grad_norm 0.54  88,132 tok/s
-step   299  loss 0.7366  lr 3.00e-04  grad_norm 0.25  91,183 tok/s
-        val loss 0.7358  <- below unigram entropy
-done: 1,228,800 tokens in 14s; best val 0.7358; unigram entropy 3.946; gate PASS
+config smoke: B=64 x T=64 = 4,096 tokens/step, 300 steps = 1.2M tokens; lr 0.003, warmup 20, device cpu, backward manual
+step     0  loss 6.2577  lr 1.50e-04  grad_norm 0.91  57,241 tok/s
+step    50  loss 3.1923  lr 2.92e-03  grad_norm 0.73  90,372 tok/s
+        val loss 1.2272  <- below unigram entropy
+step   150  loss 0.8352  lr 1.80e-03  grad_norm 0.26  90,614 tok/s
+        val loss 0.7584  <- below unigram entropy
+step   299  loss 0.7387  lr 3.00e-04  grad_norm 0.28  90,103 tok/s
+        val loss 0.7366  <- below unigram entropy
+done: 1,228,800 tokens in 14s; best val 0.7366; unigram entropy 3.946; gate PASS
 ```
 
-and the completions (`Once upon a time, there was a small fox named Max. Max saw a small book in the garden. It was a happy day.`) — grammatical template-following, which is all a
+and the completions (`Once upon a time, there was a small fox named Max. Max saw a small
+book in the garden. It was a happy day.`) — grammatical template-following, which is all a
 37k-parameter model on a template corpus can do. What "merely ran" looks like: a loss
 that hovers near $\ln V$ (learning rate far too low or a broken target shift), a loss that
 goes to NaN (rate too high; or exercise 6's post-norm run), or a loss that falls to ~0
@@ -322,8 +332,6 @@ the completions will be locally grammatical and globally aimless.
 
 ---
 
-
-
 ## Stage 6 — The reference run
 
 **Purpose.** The 20M model, trained on TinyStories to a stated loss on one graphics card.
@@ -332,14 +340,17 @@ the completions will be locally grammatical and globally aimless.
 
 **Compute.** 20,453,760 parameters, 142M training FLOPs per token, context 512.
 
+**Use `--backward autograd` for this run.** It is the faster backward pass (Stage 5),
+the memory and time figures below were measured with it, and on CUDA it is the only
+setting that uses bf16 autocast. The hand-written backward gives the same result,
+more slowly.
+
 *Memory* is set by the batch, not the model: the activations saved for the backward pass
 scale with tokens per step. Measured peak RSS in fp32 on the CPU path:
 
-
-| `--batch-tokens` | 2,048  | 4,096  | 8,192  | 16,384 (extrapolated) | 32,768 (extrapolated) |
-| ---------------- | ------ | ------ | ------ | --------------------- | --------------------- |
-| peak memory      | 2.5 GB | 3.8 GB | 5.9 GB | ≈ 10 GB               | ≈ 19 GB               |
-
+| `--batch-tokens` | 2,048 | 4,096 | 8,192 | 16,384 (extrapolated) | 32,768 (extrapolated) |
+|---|---|---|---|---|---|
+| peak memory | 2.5 GB | 3.8 GB | 5.9 GB | ≈ 10 GB | ≈ 19 GB |
 
 That is about **0.52 MB per token of batch** in fp32; bf16 autocast on CUDA roughly
 halves the activation part `[ESTIMATE]`. So: **16,384 tokens per step** is the setting
@@ -351,7 +362,7 @@ pass over the corpus.
 *Time* depends on the device and was not measured here. Calibrate before committing:
 
 ```bash
-python train.py --config ref20m --data data --steps 30 --batch-tokens 16384 --log-every 10 --eval-every 1000
+python train.py --config ref20m --data data --steps 30 --batch-tokens 16384 --log-every 10 --eval-every 1000 --backward autograd
 ```
 
 The second and third `step` lines give a steady tokens/s; 197M tokens divided by that
@@ -362,7 +373,7 @@ accelerator. If the calibration says more than about four hours, halve `--steps`
 6,000-step run still passes the gate at a higher loss.
 
 ```bash
-python train.py --config ref20m --data data --steps 12000 --batch-tokens 16384 --eval-every 500 --out ckpt_ref20m.pt
+python train.py --config ref20m --data data --steps 12000 --batch-tokens 16384 --eval-every 500 --out ckpt_ref20m.pt --backward autograd
 python sample.py ckpt_ref20m.pt data/tokeniser.json --temperature 0.8 --top-p 0.9
 python sample.py ckpt_ref20m.pt data/tokeniser.json --temperature 1.5 --min-p 0.1
 ```
@@ -386,8 +397,6 @@ other sizes.
 
 ---
 
-
-
 ## Success criterion
 
 `python -m pytest tests/test_cache.py -q` passes: cached and uncached generation produce
@@ -396,17 +405,16 @@ identical logits within $10^{-5}$ in fp32, in multi-head and grouped-query modes
 ## Exercise hooks
 
 - Exercise 1: `accounting.py` — add two `Arch(...)` configurations and compare to the
-published counts; the switches cover biases, GELU/SwiGLU, LayerNorm/RMSNorm, learned
-positions, tied/untied.
+  published counts; the switches cover biases, GELU/SwiGLU, LayerNorm/RMSNorm, learned
+  positions, tied/untied.
 - Exercise 2: `cache.cache_bytes(...)`; MLA is not in the repo and is computed by hand.
 - Exercise 3: the relative-position check is deliberately **not** in `tests/`. Write it
-against `model.rope_tables` / `model.apply_rope` or against an implementation of your
-own.
+  against `model.rope_tables` / `model.apply_rope` or against an implementation of your
+  own.
 - Exercise 4: `Tokeniser.train(text, vocab)` at three sizes; `tokens_per_word`; enwik8 from
-`http://mattmahoney.net/dc/enwik8.zip` (36 MB zipped, 100,000,000 bytes).
+  `http://mattmahoney.net/dc/enwik8.zip` (36 MB zipped, 100,000,000 bytes).
 - Exercise 5: `sample.generate(..., temperature=, top_p=, min_p=)` over a grid on
-`ckpt_ref20m.pt`; distinct-n and repetition rate are yours to write.
+  `ckpt_ref20m.pt`; distinct-n and repetition rate are yours to write.
 - Exercise 6: `train.py --no-causal`, `--no-rope`, and `--norm post --warmup 0` (depth 24
-needs a `Config` with `n_layers=24` added to `CONFIGS`; the control run uses the
-warmup the recipe table specifies, `--warmup` at 2% of steps).
-
+  needs a `Config` with `n_layers=24` added to `CONFIGS`; the control run uses the
+  warmup the recipe table specifies, `--warmup` at 2% of steps).

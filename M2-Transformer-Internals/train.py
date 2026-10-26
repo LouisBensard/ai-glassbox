@@ -5,6 +5,10 @@ with the table's value as its default: AdamW with (0.9, 0.95), weight decay
 0.1 on matrices and none on norm gains, linear warmup then cosine decay to
 10% of peak, gradient clipping at 1.0, batch size given in tokens.
 
+The backward pass is computed by hand in backward.py (`--backward manual`, the
+default); `--backward autograd` uses PyTorch's loss.backward() instead.  Both give
+the same corrections (tests/test_backward.py).
+
 Usage:
   python train.py --config smoke --data data_smoke --steps 300
   python train.py --config cpu2m --data data --steps 3000 --out ckpt_cpu2m.pt
@@ -21,6 +25,7 @@ import numpy as np
 import torch
 
 from accounting import arch_from_config, describe
+from backward import loss_and_grads
 from data import get_batch, load_token_stream, unigram_entropy
 from model import CONFIGS, MiniGPT
 
@@ -45,6 +50,8 @@ ap.add_argument("--device", default=None, help="cuda | mps | cpu; default: the b
 ap.add_argument("--norm", default="pre", choices=["pre", "post"], help="exercise 6")
 ap.add_argument("--no-rope", action="store_true", help="exercise 6")
 ap.add_argument("--no-causal", action="store_true", help="exercise 6")
+ap.add_argument("--backward", default="manual", choices=["manual", "autograd"],
+                help="manual: the hand-written backward pass in backward.py; autograd: loss.backward()")
 args = ap.parse_args()
 
 # Peak learning rate by model size (§10 table).  [ESTIMATE] — tuned on the
@@ -106,9 +113,11 @@ def evaluate() -> float:
 
 
 # ------------------------------------------------------------------ loop
-use_amp = device.type == "cuda"                # bf16 autocast on NVIDIA only; mps and cpu run fp32
+use_amp = device.type == "cuda" and args.backward == "autograd"   # bf16 autocast on NVIDIA only; the
+                                                                   # hand-written backward runs fp32
 print(f"config {args.config}: B={B} x T={cfg.context} = {B*cfg.context:,} tokens/step, "
-      f"{args.steps} steps = {args.steps*B*cfg.context/1e6:.1f}M tokens; lr {lr_peak:g}, warmup {warmup}, device {device}")
+      f"{args.steps} steps = {args.steps*B*cfg.context/1e6:.1f}M tokens; lr {lr_peak:g}, warmup {warmup}, device {device}, "
+      f"backward {args.backward}")
 model.train()
 t0, tokens_seen = time.time(), 0
 best_val = float("inf")
@@ -117,13 +126,16 @@ for step in range(args.steps):
         g["lr"] = lr_at(step)
     x, y = get_batch(train_data, B, cfg.context, rng)
     x, y = x.to(device), y.to(device)
-    if use_amp:
-        with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
-            _, loss = model(x, y)
-    else:
-        _, loss = model(x, y)
     opt.zero_grad(set_to_none=True)
-    loss.backward()
+    if args.backward == "manual":                # backward.py: the forward pass keeping what the backward
+        loss = loss_and_grads(model, x, y)       # pass needs, then every backward step by hand; fills .grad
+    else:
+        if use_amp:
+            with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
+                _, loss = model(x, y)
+        else:
+            _, loss = model(x, y)
+        loss.backward()                          # PyTorch derives the same backward pass automatically
     gnorm = torch.nn.utils.clip_grad_norm_(model.parameters(), args.clip)
     opt.step()
     tokens_seen += B * cfg.context

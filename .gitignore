@@ -14,9 +14,19 @@ dist/
 venv/
 env/
 
-# Generated data (recreate with data.py / prepare.py / run_smoke.sh)
+# Generated data (recreate with data.py / prepare.py / prepare_fineweb.py / run_smoke.sh)
 data/
 data_smoke/
+data_fw/
+data_fw_smoke/
+*.parquet
+*.bin
+
+# M3 smoke and calibration runs (recreate with run_smoke.sh / train_scaled.py)
+# runs_fw/ stays tracked: its CSVs, prediction.json and scaling.png are the results;
+# its checkpoints are excluded by *.pt below
+runs_fw_smoke/
+runs_cal/
 
 # Model checkpoints and weights
 *.pt

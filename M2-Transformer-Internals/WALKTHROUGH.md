@@ -16,6 +16,7 @@ are the way they are. Extended, never replaced, by later modules.
 | `data.py` | fetch URLs, synthetic corpus, streaming read, token streams, batches | §4 (Stage 0–1), §10.1 (batches, unigram entropy) |
 | `explore.py` | Stage 0 exploration | infrastructure, taught nowhere |
 | `prepare.py` | Stage 1 driver | infrastructure, taught nowhere |
+| `backward.py` | the backward pass written by hand: every correction computed explicitly, no autograd | §10.4–10.5, and the backward-pass companion doc (`backward-pass.md`) step by step |
 | `train.py` | the training loop | §10.2 (recipe), §10.3 (decay split, warmup), §10.5 (loop) |
 | `tests/` | stage gates | §2.7, §4.3, §6.4, §7.5 are the worked examples the tests assert |
 | `run_smoke.sh` | the whole lab on synthetic data | infrastructure |
@@ -114,6 +115,35 @@ the autoregressive loop with the cache; a CLI.
 | `get_batch(data, batch, context, rng)` | → x (B, T), y (B, T) | §10.1 | Random windows across document boundaries; y is x shifted by one. |
 | `unigram_entropy(data, V)` | → nats | §10.1 | The Stage 5 gate: the loss a context-free model would reach. |
 
+## `backward.py`
+
+**Purpose.** The backward pass of the companion doc as code, so it can be read and
+stepped through instead of happening inside `loss.backward()`. PyTorch is used only as
+an array library: everything runs under `torch.no_grad()`. Each forward function repeats
+`model.py`'s computation and keeps what its backward needs; each backward function is
+one step of the backward doc, run last step first, and adds the correction for any
+weight it owns to that weight's `.grad`. Comments carry the forward doc's step numbers.
+
+| function | inputs → outputs | doc step | decision |
+|---|---|---|---|
+| `_add_grad(p, g)` | — | 0.3, 21 | Adds rather than overwrites, as `loss.backward()` does: tied $W_E$ receives the head's correction and the lookup's, and they sum. |
+| `linear_forward` / `linear_backward(dy, x, lin)` | $y = xW^{\top}$ → weight correction `dy^T x` summed over every token of every text; input correction `dy W` | 2, 3, 4, 11, 14, 15, 17, 21 | One function for every learned matrix: the doc's "two jobs" of each weight step. `nn.Linear` stores $W$ transposed, hence `x @ W.T` forward and `dy @ W` backward. |
+| `rmsnorm_forward` / `rmsnorm_backward(dy, norm, saved)` | saves $u = x/\mathrm{rms}$ and $1/\mathrm{rms}$; returns $\frac{1}{\mathrm{rms}}(du - u\,\overline{du \odot u})$ with $du = dy \odot \gamma$ | 1, 13, 20 | Exact with the $\epsilon$ inside the root. The subtracted term removes the part of the correction that only asks for a longer or shorter row. |
+| `attention_forward` / `attention_backward(dy, attn, cos, sin, saved)` | stream → stream; corrections for $\hat X$, `wq`, `wk`, `wv`, `wo` | 2–11 | Saves the rotated $Q$, the head-repeated $K$ and $V$, the shares $A$, and the concatenated head outputs. Softmax backward $A \odot (\bar A - \mathrm{rowsum}(A \odot \bar A))$ gives exactly 0 on masked entries. Grouped-query: a key/value head served $h/g$ query heads, so its corrections are summed over them. Rotary backward is `apply_rope` with `-sin`, a rotation by the opposite angle. |
+| `ffn_forward` / `ffn_backward(dF, ffn, saved)` | stream → stream; corrections for $\hat X'$, `w_gate`, `w_up`, `w_down` | 14–17 | silu computed as $G\,\sigma(G)$ so its slope $\sigma(G)(1 + G(1-\sigma(G)))$ reuses the saved $\sigma(G)$. |
+| `block_forward` / `block_backward(dx, blk, cos, sin, saved)` | one block, both directions | 1–18 | Pre-norm: each residual add copies its correction to both inputs, so the stream's correction is the skip copy plus what came back through the sub-block. Post-norm (exercise 6) goes back through the normalisation of the sum first. |
+| `forward_with_saves(model, idx, targets)` | (B, T) ids → loss and everything the backward pass needs | 0.3–23 | The training path of `MiniGPT.forward` only (no cache). Loss from `log_softmax` so that $P$ is recovered exactly by `exp`. |
+| `backward_manual(model, saved)` | — fills every `.grad` | 23 → 0.3 | $\bar Z = (P - Y)/(B \cdot T)$ is the only place the true tokens enter. Blocks in reverse order. The lookup's correction is a scatter-add (`index_add_`): a token appearing twice gets both rows' corrections. |
+| `loss_and_grads(model, idx, targets)` | → loss | — | What `train.py` calls in place of `model(x, y)` then `loss.backward()`. |
+
+**Measured** (`tests/test_backward.py`, fp32, CPU): every weight's correction agrees with
+autograd in six variants (multi-head, grouped-query, no rotary, no mask, post-norm,
+untied) to within $4.6 \times 10^{-7}$ of the largest correction in the same weight, which is
+float32 rounding. Replacing the RMSNorm backward with "divide by the rms only" makes the
+test fail at 37%, so it does catch a wrong step. Speed on CPU: 10% slower than autograd
+on `smoke`, 27% slower on `cpu2m`, with slightly less peak memory (1.53 vs 1.72 GB on
+`cpu2m` at 4,096 tokens per step). Not measured on `mps`.
+
 ## `train.py`
 
 **Purpose.** §10's recipe table as a loop, every row a flag with the table's default.
@@ -127,7 +157,8 @@ the autoregressive loop with the cache; a CLI.
 | batch in tokens: `B = batch_tokens // context` | §10.3 | The published recipes are quoted in tokens. |
 | `clip_grad_norm_(…, 1.0)` and the logged `grad_norm` | §10.2 | The run's health signal. |
 | device selection: `cuda`, else `mps`, else `cpu`; `--device` overrides | §10.2 | Apple silicon trains on the Metal backend without a flag; the mps path was not executed in-container. |
-| bf16 autocast on CUDA only | §10.2 | fp32 on mps and CPU; RMSNorm accumulates in fp32 either way. |
+| `--backward manual` (default) / `autograd` | §10.4–10.5 | `manual` calls `backward.loss_and_grads`, the hand-written backward pass; `autograd` calls `model(x, y)` then `loss.backward()`. Same corrections, same loss curve. `autograd` is faster (see `backward.py` above), so it is the better choice for long runs, and M3 may make it the default. |
+| bf16 autocast on CUDA only, and only with `--backward autograd` | §10.2 | fp32 on mps and CPU; RMSNorm accumulates in fp32 either way. The hand-written backward always runs fp32. |
 | `evaluate()` and the unigram-entropy gate line | §10.1 | Best-val checkpointing; `gate PASS/FAIL` printed at the end. |
 | `--norm post`, `--no-rope`, `--no-causal` | exercise 6 | Set `Config` fields before the model is built; nothing else changes. |
 | `assert model.n_params() == params_total(...)` at startup | §2.6 | The accounting is checked on every run, not only in tests. |
@@ -141,6 +172,7 @@ the autoregressive loop with the cache; a CLI.
 | `test_accounting.py` | Stage 2 | closed form = `numel` for all configs, GQA and untied; GPT-2 small = 124,439,808; FLOP decomposition sums. |
 | `test_sample.py` | Stage 3 | §6.4's table row by row; greedy at T = 0; truncations never empty; penalties; draws respect top-k. |
 | `test_cache.py` | Stage 4 / success criterion | cached = uncached logits within 1e-5, MHA and GQA; both `generate` paths agree; byte count = closed form; overflow raises. |
+| `test_backward.py` | Stage 5 | `backward.loss_and_grads` = autograd for the loss and every weight's correction, in six model variants; gains moved off 1 and one token repeated so the gain and embedding corrections are really exercised. |
 
 ## Infrastructure, taught nowhere
 
