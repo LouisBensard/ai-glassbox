@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import csv
+import dataclasses
 import math
 import os
 import time
@@ -88,7 +89,7 @@ def lr_at(step: int, steps: int, warmup: int, peak: float, min_frac: float = 0.1
 
 
 def run_one(name: str, args, train_data, val_data, H1: float) -> dict:
-    cfg = all_configs()[name]
+    cfg = dataclasses.replace(all_configs()[name], attn_impl=args.attn)
     assert cfg.vocab_size >= int(train_data.max()) + 1, \
         f"{name}: vocab {cfg.vocab_size} smaller than the stream's ids — wrong tokeniser for this config"
     device = torch.device(args.device or ("cuda" if torch.cuda.is_available()
@@ -120,6 +121,9 @@ def run_one(name: str, args, train_data, val_data, H1: float) -> dict:
     opt = torch.optim.AdamW([{"params": decay, "weight_decay": 0.1},
                              {"params": no_decay, "weight_decay": 0.0}],
                             lr=peak, betas=(0.9, 0.95), eps=1e-8)
+    # Speed only: forward/backward go through the compiled wrapper; checkpoints are
+    # saved from `model` itself, so their keys stay loadable by sample.py and the rest.
+    fwd = torch.compile(model) if args.compile else model
 
     start_step, best_val, rows = 0, float("inf"), []
     if args.resume and os.path.exists(ckpt_path):            # chapter step 26: resume from the full state
@@ -140,7 +144,7 @@ def run_one(name: str, args, train_data, val_data, H1: float) -> dict:
             x, y = get_batch(val_data, B, cfg.context, rng)
             for i in range(n_micro):
                 with amp():
-                    losses.append(model(x[i * mB:(i + 1) * mB].to(device), y[i * mB:(i + 1) * mB].to(device))[1].item())
+                    losses.append(fwd(x[i * mB:(i + 1) * mB].to(device), y[i * mB:(i + 1) * mB].to(device))[1].item())
         model.train()
         return float(np.mean(losses))
 
@@ -152,7 +156,8 @@ def run_one(name: str, args, train_data, val_data, H1: float) -> dict:
 
     print(f"[{name}] {model.n_params():,} params; {steps} steps x {B}x{cfg.context}={B*cfg.context:,} tok "
           f"= {steps*B*cfg.context/1e6:.2f}M tokens; lr {peak:g}, warmup {warmup}, device {device.type}"
-          f"{', bf16' if use_amp else ', fp32'}{f', {n_micro} microbatches of {mB}' if n_micro > 1 else ''}")
+          f"{', bf16' if use_amp else ', fp32'}{f', {n_micro} microbatches of {mB}' if n_micro > 1 else ''}"
+          f", attn {cfg.attn_impl}{', compiled' if args.compile else ''}")
     model.train()
     t0, tokens_done = time.time(), start_step * B * cfg.context
     for step in range(start_step, steps):
@@ -166,7 +171,7 @@ def run_one(name: str, args, train_data, val_data, H1: float) -> dict:
         step_loss = 0.0
         for i in range(n_micro):
             with amp():
-                _, loss = model(x[i * mB:(i + 1) * mB].to(device), y[i * mB:(i + 1) * mB].to(device))
+                _, loss = fwd(x[i * mB:(i + 1) * mB].to(device), y[i * mB:(i + 1) * mB].to(device))
             (loss / n_micro).backward()                              # gradients add up across microbatches
             step_loss += loss.item() / n_micro
         gnorm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -209,6 +214,9 @@ def main() -> None:
     ap.add_argument("--out-dir", default="runs_fw")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--device", default=None)
+    ap.add_argument("--attn", choices=["manual", "sdpa"], default="manual",
+                    help="attention implementation: manual (as derived in the chapter) or sdpa (fused kernel, same math)")
+    ap.add_argument("--compile", action="store_true", help="run the model through torch.compile (speed only; CUDA)")
     ap.add_argument("--resume", action="store_true", help="continue interrupted runs from their checkpoints")
     ap.add_argument("--stop-after", type=int, default=0, help="infrastructure: stop at this step, as if interrupted")
     args = ap.parse_args()

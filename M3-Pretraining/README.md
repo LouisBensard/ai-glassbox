@@ -67,7 +67,8 @@ run_smoke.sh        both labs on synthetic data
 
 New in M3: `prepare_fineweb.py`, `explore_fineweb.py`, `train_scaled.py`, `scaling.py`,
 `extend_context.py`, `probes/`, and `tests/test_{data_fw,train_scaled,scaling,probes,context}.py`.
-Modified: `model.py` (five ladder entries added to `CONFIGS`, nothing else); `train.py`
+Modified: `model.py` (five ladder entries added to `CONFIGS`, plus an optional fused
+attention path, `Config.attn_impl = "sdpa"`, off by default); `train.py`
 (one line: `DEFAULT_LR[...]` → `DEFAULT_LR.get(...)`, so the new config names cannot
 raise `KeyError`); `requirements.txt` (pyarrow, matplotlib); `run_smoke.sh` (M3 section,
 `m2`/`m3` switch). Every other M2 file is unchanged.
@@ -290,19 +291,40 @@ scp -r *.py *.sh *.txt *.md probes tests ubuntu@$HOST:~/minigpt/
 
 # --- on the rental
 ssh ubuntu@$HOST
+tmux new -s ladder                                                     # survives a dropped ssh
 cd minigpt
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"   # must print True
 python prepare_fineweb.py --print-fetch | bash                         # Stage 0 fetch, fast on datacenter links
 python prepare_fineweb.py --dir data_fw --vocab 4096 --budget-tokens 2000000000     # Stage 1
-tmux new -s ladder                                                     # survives a dropped ssh
-python train_scaled.py --ladder real --data data_fw --budget-tokens 2000000000 --out-dir runs_fw
+python train_scaled.py --configs s15m --data data_fw --budget-tokens 50000000 --out-dir runs_cal --attn sdpa --compile   # calibrate (below)
+python train_scaled.py --ladder real --data data_fw --budget-tokens 2000000000 --out-dir runs_fw --attn sdpa --compile
 #   detach: Ctrl-b then d      reattach: tmux attach -t ladder
 #   interrupted (preempted spot instance, crash)?  re-run the same line with --resume
 ```
 
+If `pip install -r requirements.txt` fails because the rental's Python is 3.10 (the pinned
+numpy needs 3.11+), install `pip install torch==2.14.0 numpy pyarrow matplotlib pytest`
+instead.
+
 On a 40 GB card add `--micro-batch-tokens 8192` (same optimisation, half the activation
 memory — chapter step 19's gradient accumulation; the test proves the step is unchanged).
+
+**Speed flags: `--attn sdpa --compile`.** Both are off by default, so the default path is
+the attention exactly as the chapter derives it. `--attn sdpa` computes the same attention
+through PyTorch's fused kernel (`F.scaled_dot_product_attention`) instead of building the
+T×T score matrix by hand; `--compile` runs the model through `torch.compile`. Neither
+changes the maths, and checkpoints load in `sample.py`, the probes and
+`extend_context.py` either way. Without them, s5m measured 250k tokens/s on an H100 PCIe
+(≈ 10.6 TFLOP/s, about 1.4% of peak), which would stretch the whole lab towards 140 h.
+Use the same flags for all five runs, and `--compile` on CUDA only (untested on `mps`).
+
+**Calibrate before committing.** The `runs_cal` line above trains s15m for 50M tokens
+and prints every 5M. Tokens/s × 104,398,848 (s15m's FLOPs/token) is your achieved FLOP/s;
+read it from the second line onward, since the first includes about a minute of
+compilation. Divide each run's training FLOPs (table above) by it for the wall time. If
+the total is more than you want to spend, lower `--budget-tokens` for every run (the
+protocol only needs D to be the same across all five).
 
 Stages 4 and 5 then run on the same box (below); retrieve everything at the end:
 
@@ -420,7 +442,7 @@ detected).
 **Files.** `train_scaled.py`, `scaling.py report`. Chapter M3 step 14. **Target: the rental.**
 
 ```bash
-python train_scaled.py --configs s240m --data data_fw --budget-tokens 2000000000 --out-dir runs_fw
+python train_scaled.py --configs s240m --data data_fw --budget-tokens 2000000000 --out-dir runs_fw --attn sdpa --compile
 python scaling.py report --runs runs_fw
 ```
 

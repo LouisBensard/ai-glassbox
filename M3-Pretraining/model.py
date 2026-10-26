@@ -3,7 +3,8 @@
 Chapter M2 sections: 2 (the block), 3 (residual stream), 5 (rotary position),
 7 (grouped-query attention and the cache interface).
 M3 adds the five scaling-ladder configurations at the bottom (chapter M3
-step 14 / build Stage 2); nothing else in this file changed.
+step 14 / build Stage 2), and an optional fused attention path
+(Config.attn_impl = "sdpa": the same math through PyTorch's kernel, for speed).
 
 Nothing here is imported from a framework beyond torch itself.  Every class
 appears in the chapter next to the mechanism it implements.
@@ -35,6 +36,7 @@ class Config:
     norm_placement: str = "pre" # "pre" (default) or "post" (exercise 6)  (§2)
     use_rope: bool = True       # False removes all position information  (exercise 6)
     causal: bool = True         # False removes the causal mask           (exercise 6)
+    attn_impl: str = "manual"   # "manual" (§2.3 written out) or "sdpa" (fused kernel, same math)
 
     @property
     def d_head(self) -> int:
@@ -44,6 +46,7 @@ class Config:
     def __post_init__(self):
         assert self.n_heads % self.n_kv_heads == 0, "query heads must divide into kv groups"
         assert self.norm_placement in ("pre", "post")
+        assert self.attn_impl in ("manual", "sdpa")
 
 
 # --------------------------------------------------------------------------- #
@@ -122,12 +125,21 @@ class Attention(nn.Module):
             v = v.repeat_interleave(h // g, dim=1)
 
         S = k.shape[2]
-        scores = (q @ k.transpose(-2, -1)) / math.sqrt(dh)  # (B, h, T, S)
-        if self.cfg.causal:                                  # §2.3: query t may see keys 0..(S-T)+t
-            allowed = torch.ones(T, S, dtype=torch.bool, device=x.device).tril(diagonal=S - T)
-            scores = scores.masked_fill(~allowed, float("-inf"))
-        weights = scores.softmax(dim=-1)                     # (B, h, T, S)
-        out = weights @ v                                    # (B, h, T, dh)
+        if self.cfg.attn_impl == "sdpa":                     # the same computation as below, one fused kernel
+            if not self.cfg.causal:
+                out = F.scaled_dot_product_attention(q, k, v)
+            elif S == T:
+                out = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+            else:                                            # cached decode: is_causal would align the mask top-left
+                allowed = torch.ones(T, S, dtype=torch.bool, device=x.device).tril(diagonal=S - T)
+                out = F.scaled_dot_product_attention(q, k, v, attn_mask=allowed)
+        else:
+            scores = (q @ k.transpose(-2, -1)) / math.sqrt(dh)  # (B, h, T, S)
+            if self.cfg.causal:                                  # §2.3: query t may see keys 0..(S-T)+t
+                allowed = torch.ones(T, S, dtype=torch.bool, device=x.device).tril(diagonal=S - T)
+                scores = scores.masked_fill(~allowed, float("-inf"))
+            weights = scores.softmax(dim=-1)                     # (B, h, T, S)
+            out = weights @ v                                    # (B, h, T, dh)
         out = out.transpose(1, 2).reshape(B, T, h * dh)      # concatenate heads
         return self.wo(out)
 
