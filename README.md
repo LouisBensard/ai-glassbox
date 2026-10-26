@@ -1,14 +1,36 @@
 # AI 2026 — learning the field by building it
 
-A self-directed course covering modern AI, from how a language model works inside to
-the economics and policy around it. It runs as 18 modules. In 8 of them I build one
-language model from scratch and carry it through every stage a real model goes
-through: architecture, pretraining, post-training, serving, reasoning, evaluation,
-agents, and security.
+In 2026, AI is in everything I use and everything I build. Most of it is a black box
+to most of the people relying on it. I wanted to stop taking it on faith.
 
-The goal is to understand the field from the mechanism up, not from headlines.
-That means being able to derive any cost, explain any design choice, and judge
-whether a claim about AI is real.
+So I designed a course to take the whole technology apart: build a language model
+from scratch at a small scale, carry it through every stage a frontier model goes
+through, and learn the ecosystem around it. Small enough to run on a laptop and one
+rented GPU, so nothing stays abstract. Every mechanism in it is the same one the
+largest models use; what separates them is scale.
+
+The course runs as 18 modules. The core of it:
+
+- **The model, from scratch (M2):** tokeniser, transformer, and the full training
+  loop, forward and backward, written without framework shortcuts.
+- **Pretraining (M3):** four models trained at four sizes, and a scaling law fitted
+  from them that predicts a fifth model's loss before it is trained.
+- **Post-training (M4):** the same model taught to follow instructions, then tuned on
+  human preferences, then trained with reinforcement learning against an answer
+  checker.
+- **Serving (M5):** a working server for the model, with its speed predicted from the
+  hardware's limits and then measured.
+- **Reasoning (M6):** when a small model asked many times beats a large model asked
+  once, measured on my own model.
+- **Evaluation (M7):** how to tell whether a claim about AI is real, including my own.
+- **Agents and security (M8–M9):** an agent harness built without a framework, then
+  attacked and defended.
+- **The ecosystem (M10–M17):** building real applications, AI beyond language models,
+  the economics of compute and datacenters, the labs, startups, policy, and where it
+  all goes next.
+
+The goal is to understand AI from the mechanism up, not from headlines: to be able to
+derive any cost, explain any design choice, and judge any claim.
 
 ---
 
@@ -21,32 +43,6 @@ notes. Each module's code ships with a `WALKTHROUGH.md` that maps every function
 the concept it implements, because the point is understanding the code, not just
 having it.
 
----
-
-## What's in this repository
-
-```
-.
-├── README.md                 ← this file
-├── M2/                       ← one folder per completed module
-│   ├── code/                 ← the module's code
-│   │   ├── README.md         ← lab guide: stages to run, in order, with expected output
-│   │   ├── WALKTHROUGH.md    ← every file and function mapped to the concept it implements
-│   │   └── tests/
-│   └── *.md                  ← my notes for the module
-├── M3/
-│   └── …
-└── …
-```
-
-Each module's `code/` folder is the full state of the repository at the end of that
-module. You can run any module on its own; you don't need the earlier folders.
-
-Datasets and trained model weights are not stored here. Each lab guide gives the
-exact command to download the data. The datasets are gigabytes and carry their own
-licences.
-
----
 
 ## The build: one model, eight modules
 
@@ -81,7 +77,7 @@ checker's help, and follows a short instruction. It is not useful as a product, 
 isn't meant to be. Every mechanism in it is the same mechanism frontier models use;
 what separates the two is about four orders of magnitude more compute.
 
-**Where it runs.** Everything runs on a MacBook Pro (M4 Pro, 24 GB) except the larger
+**Where it runs.** Everything runs on a MacBook Pro (M4 Pro, 18 GB) except the larger
 training runs, which use a rented NVIDIA GPU. Each lab guide says which machine every
 stage needs.
 
