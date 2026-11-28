@@ -14,8 +14,11 @@ study chapters and the code for every module.
 ## Course map
 
 <p align="center">
-  <img src="assets/course-map.svg" width="100%" alt="Course map: 18 modules in six phases, from Foundations (M0–M1) through building the minigpt model (M2–M9) to the wider field (M10–M17)">
+  <a href="https://louisbensard.com/ai-glassbox/"><img src="assets/course-map.svg" width="100%" alt="Course map: 18 modules in six phases, from Foundations (M0–M1) through building the minigpt model (M2–M9) to the wider field (M10–M17)"></a>
 </p>
+
+**Explore the course online: [louisbensard.com/ai-glassbox](https://louisbensard.com/ai-glassbox/).**
+Every chapter, lab guide and walkthrough, with the math and diagrams rendered.
 
 The course runs as 18 modules. The core of it:
 
