@@ -14,7 +14,7 @@ study chapters and the code for every module.
 ## Course map
 
 <p align="center">
-  <img src="assets/course-map.svg" width="100%" alt="Course map: 18 modules in six phases, from Foundations (M0–M1) to building the minigpt model (M2–M9), the wider field (M10–M17), and a final depth spike">
+  <img src="assets/course-map.svg" width="100%" alt="Course map: 18 modules in six phases, from Foundations (M0–M1) through building the minigpt model (M2–M9) to the wider field (M10–M17)">
 </p>
 
 The course runs as 18 modules. The core of it:
@@ -135,10 +135,6 @@ implemented).
 | M15 | [Society & Policy](M15-Society-Policy/) | Regulation, copyright, labour effects, and the human factors that change product design | 1 | — |
 | M16 | [AGI & ASI](M16-AGI-ASI/) | The competing definitions, what the evidence says, and what would change the picture | 2 | — |
 | M17 | [Horizons: 1, 5, 10 Years](M17-Horizons/) | Falsifiable forecasts with dates, thresholds, and indicators to track | 2 | — |
-
-**After M17 — the depth spike.** One module taken three times deeper than the course
-requires, ending in a public result: a reproduced paper, a contribution to an open
-project, or a published measurement.
 
 ---
 

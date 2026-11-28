@@ -62,9 +62,8 @@ MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
 
 def build() -> str:
-    rows_h = len(PHASES) * ROW_H
-    spike_y = TOP + rows_h + 8
-    legend_y = spike_y + 64
+    last_y = TOP + (len(PHASES) - 1) * ROW_H
+    legend_y = last_y + CARD_H + 44
     H = legend_y + 40
     out: list[str] = []
     a = out.append
@@ -92,7 +91,7 @@ def build() -> str:
 
     # spine
     first_y = TOP + CARD_H / 2
-    a(f'<line x1="{SPINE_X}" y1="{first_y}" x2="{SPINE_X}" y2="{spike_y + 18}" '
+    a(f'<line x1="{SPINE_X}" y1="{first_y}" x2="{SPINE_X}" y2="{last_y + CARD_H / 2}" '
       f'stroke="url(#spine)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>')
 
     for i, (name, tag, mods) in enumerate(PHASES):
@@ -116,14 +115,6 @@ def build() -> str:
             a(f'<text x="{x + 14}" y="{y + 21}" font-size="10.5" font-weight="600" fill="#8b95b5" '
               f'font-family="{MONO}" letter-spacing="0.5">{code}</text>')
             a(f'<text x="{x + 14}" y="{y + 39}" font-size="13" font-weight="500" fill="#e6edf3">{escape(title)}</text>')
-
-    # depth spike
-    a(f'<g transform="translate({SPINE_X} {spike_y + 18}) rotate(45)">'
-      f'<rect x="-8" y="-8" width="16" height="16" rx="3" fill="#a371f7"/></g>')
-    a(f'<circle cx="{SPINE_X}" cy="{spike_y + 18}" r="16" fill="#a371f7" opacity="0.15"/>')
-    a(f'<text x="{LABEL_X}" y="{spike_y + 23}" font-size="15" font-weight="600" fill="#d2a8ff">Depth spike</text>')
-    a(f'<text x="{LABEL_X + 98}" y="{spike_y + 23}" font-size="13" fill="#8b95b5">'
-      f'one module taken three times deeper, ending in a public result</text>')
 
     # legend
     a(f'<line x1="40" y1="{legend_y - 14}" x2="{W - 40}" y2="{legend_y - 14}" stroke="rgba(255,255,255,0.07)"/>')

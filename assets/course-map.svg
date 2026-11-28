@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="700" viewBox="0 0 1040 700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="AI Glassbox course map">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="648" viewBox="0 0 1040 648" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="AI Glassbox course map">
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1326"/><stop offset="1" stop-color="#151a35"/></linearGradient><linearGradient id="spine" gradientUnits="userSpaceOnUse" x1="0" y1="132" x2="0" y2="618"><stop offset="0" stop-color="#3fb950"/><stop offset="0.28" stop-color="#58a6ff"/><stop offset="1" stop-color="#a371f7"/></linearGradient><linearGradient id="title" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b6c3ff"/></linearGradient><radialGradient id="glow" cx="0.85" cy="0" r="0.7"><stop offset="0" stop-color="#6e7bff" stop-opacity="0.22"/><stop offset="1" stop-color="#6e7bff" stop-opacity="0"/></radialGradient></defs>
-<rect width="1040" height="700" rx="18" fill="url(#bg)"/>
-<rect width="1040" height="700" rx="18" fill="url(#glow)"/>
-<rect x="0.5" y="0.5" width="1039" height="699" rx="18" fill="none" stroke="rgba(255,255,255,0.08)"/>
+<rect width="1040" height="648" rx="18" fill="url(#bg)"/>
+<rect width="1040" height="648" rx="18" fill="url(#glow)"/>
+<rect x="0.5" y="0.5" width="1039" height="647" rx="18" fill="none" stroke="rgba(255,255,255,0.08)"/>
 <text x="40" y="60" font-size="28" font-weight="700" fill="url(#title)" letter-spacing="-0.5">AI Glassbox</text>
 <text x="40" y="88" font-size="14" fill="#8b95b5">The course map · 18 modules · one model built from scratch, then the field around it</text>
-<line x1="64" y1="158.0" x2="64" y2="614" stroke="url(#spine)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+<line x1="64" y1="158.0" x2="64" y2="538.0" stroke="url(#spine)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
 <circle cx="64" cy="158.0" r="9" fill="#0d1326" stroke="url(#spine)" stroke-width="2"/>
 <text x="64" y="161.5" font-size="9.5" font-weight="700" fill="#c9d1ff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1</text>
 <text x="92" y="163.0" font-size="15" font-weight="600" fill="#e6edf3">Foundations</text>
@@ -106,12 +106,8 @@
 <rect x="656" y="512" width="164" height="52" rx="11" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)"/>
 <text x="670" y="533" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M17</text>
 <text x="670" y="551" font-size="13" font-weight="500" fill="#e6edf3">Horizons</text>
-<g transform="translate(64 614) rotate(45)"><rect x="-8" y="-8" width="16" height="16" rx="3" fill="#a371f7"/></g>
-<circle cx="64" cy="614" r="16" fill="#a371f7" opacity="0.15"/>
-<text x="92" y="619" font-size="15" font-weight="600" fill="#d2a8ff">Depth spike</text>
-<text x="190" y="619" font-size="13" fill="#8b95b5">one module taken three times deeper, ending in a public result</text>
-<line x1="40" y1="646" x2="1000" y2="646" stroke="rgba(255,255,255,0.07)"/>
-<rect x="40" y="657.5" width="58" height="17" rx="8.5" fill="rgba(88,166,255,0.14)" stroke="rgba(88,166,255,0.45)"/>
-<text x="69" y="669.5" font-size="10" fill="#79c0ff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">minigpt</text>
-<text x="108" y="670.5" font-size="12" fill="#8b95b5">extends one codebase</text>
+<line x1="40" y1="594" x2="1000" y2="594" stroke="rgba(255,255,255,0.07)"/>
+<rect x="40" y="605.5" width="58" height="17" rx="8.5" fill="rgba(88,166,255,0.14)" stroke="rgba(88,166,255,0.45)"/>
+<text x="69" y="617.5" font-size="10" fill="#79c0ff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">minigpt</text>
+<text x="108" y="618.5" font-size="12" fill="#8b95b5">extends one codebase</text>
 </svg>
