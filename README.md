@@ -52,6 +52,9 @@ One folder per module, named `M<number>-<Topic>`.
   `errata.md`, the corrections log for earlier chapters, and M17 holds
   `M17-forecast-tracker.xlsx`.
 
+The `site/` folder builds a website from every Markdown file in the repo
+(`python site/build.py`; see the file header for setup).
+
 Datasets, checkpoints, run outputs and secrets are not in the repo; each lab guide
 has the commands that rebuild the data and outputs. The exception is the M3 results in
 `M3-Pretraining/code/runs_fw/` (the run CSVs, `prediction.json` and `scaling.png`).

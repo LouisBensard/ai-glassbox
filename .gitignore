@@ -49,3 +49,6 @@ lightning_logs/
 # Secrets
 .env
 .env.*
+
+# Website build output (python site/build.py)
+site/_site/

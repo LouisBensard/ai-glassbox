@@ -1185,7 +1185,7 @@ sequenceDiagram
     A-->>V: two responses, unnamed
     V->>A: vote: first, second or tie
     A-->>V: names revealed
-    A->>A: record the battle; refit ratings
+    A->>A: record the battle#59; refit ratings
 ```
 
 ## Step 14 — From votes to ratings: Bradley–Terry and Elo
