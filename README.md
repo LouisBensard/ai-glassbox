@@ -13,47 +13,9 @@ code, the study chapters, and the results.
 
 ## Course map
 
-```mermaid
-flowchart TB
-    subgraph F["1 · Foundations"]
-        direction LR
-        M0["M0<br>The Landscape"] --> M1["M1<br>How We Got Here"]
-    end
-    subgraph B1["2 · Build the model"]
-        direction LR
-        M2["M2<br>Transformer Internals"] --> M3["M3<br>Pretraining"] --> M4["M4<br>Post-Training"] --> M5["M5<br>Inference Serving"]
-    end
-    subgraph B2["3 · Reason, evaluate, act"]
-        direction LR
-        M6["M6<br>Reasoning"] --> M7["M7<br>Evaluation"] --> M8["M8<br>Agents"] --> M9["M9<br>Safety and Security"]
-    end
-    subgraph E1["4 · Build beyond it"]
-        direction LR
-        M10["M10<br>Applied Systems"] --> M11["M11<br>Beyond LLMs"]
-    end
-    subgraph E2["5 · The industry"]
-        direction LR
-        M12["M12<br>Compute and Economics"] --> M13["M13<br>Labs and Ecosystem"] --> M14["M14<br>Startups"]
-    end
-    subgraph E3["6 · Society and the future"]
-        direction LR
-        M15["M15<br>Society and Policy"] --> M16["M16<br>AGI and ASI"] --> M17["M17<br>Horizons"]
-    end
-    S(["Depth spike: one public result"])
-
-    F --> B1 --> B2 --> E1 --> E2 --> E3 --> S
-
-    classDef done fill:#2da44e,stroke:#1a7f37,color:#ffffff
-    classDef wip fill:#d4a72c,stroke:#9a6700,color:#1f2328
-    classDef written fill:#eaeef2,stroke:#8c959f,color:#1f2328
-    classDef spike fill:#8250df,stroke:#6639ba,color:#ffffff
-    class M0,M1,M2 done
-    class M3 wip
-    class M4,M5,M6,M7,M8,M9,M10,M11,M12,M13,M14,M15,M16,M17 written
-    class S spike
-```
-
-Green: done · Amber: in progress · Grey: written, not yet worked through. Modules M2–M9 extend one codebase, `minigpt`.
+<p align="center">
+  <img src="assets/course-map.svg" width="100%" alt="Course map: 18 modules in six phases, from Foundations (M0–M1) to building the minigpt model (M2–M9), the wider field (M10–M17), and a final depth spike">
+</p>
 
 The course runs as 18 modules. The core of it:
 

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="700" viewBox="0 0 1040 700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="AI Glassbox course map">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1326"/><stop offset="1" stop-color="#151a35"/></linearGradient><linearGradient id="spine" gradientUnits="userSpaceOnUse" x1="0" y1="132" x2="0" y2="618"><stop offset="0" stop-color="#3fb950"/><stop offset="0.28" stop-color="#58a6ff"/><stop offset="1" stop-color="#a371f7"/></linearGradient><linearGradient id="title" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b6c3ff"/></linearGradient><radialGradient id="glow" cx="0.85" cy="0" r="0.7"><stop offset="0" stop-color="#6e7bff" stop-opacity="0.22"/><stop offset="1" stop-color="#6e7bff" stop-opacity="0"/></radialGradient></defs>
+<rect width="1040" height="700" rx="18" fill="url(#bg)"/>
+<rect width="1040" height="700" rx="18" fill="url(#glow)"/>
+<rect x="0.5" y="0.5" width="1039" height="699" rx="18" fill="none" stroke="rgba(255,255,255,0.08)"/>
+<text x="40" y="60" font-size="28" font-weight="700" fill="url(#title)" letter-spacing="-0.5">AI Glassbox</text>
+<text x="40" y="88" font-size="14" fill="#8b95b5">The course map · 18 modules · one model built from scratch, then the field around it</text>
+<line x1="64" y1="158.0" x2="64" y2="614" stroke="url(#spine)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+<circle cx="64" cy="158.0" r="9" fill="#0d1326" stroke="url(#spine)" stroke-width="2"/>
+<text x="64" y="161.5" font-size="9.5" font-weight="700" fill="#c9d1ff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1</text>
+<text x="92" y="163.0" font-size="15" font-weight="600" fill="#e6edf3">Foundations</text>
+<line x1="278" y1="158.0" x2="560.0" y2="158.0" stroke="rgba(255,255,255,0.10)" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+<rect x="300" y="132" width="164" height="52" rx="11" fill="#121833"/>
+<rect x="300" y="132" width="164" height="52" rx="11" fill="rgba(63,185,80,0.10)" stroke="rgba(63,185,80,0.55)"/>
+<text x="314" y="153" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M0</text>
+<text x="314" y="171" font-size="13" font-weight="500" fill="#e6edf3">The Landscape</text>
+<circle cx="448" cy="149" r="7" fill="#3fb950" opacity="0.18"/><circle cx="448" cy="149" r="4" fill="#3fb950"/>
+<rect x="478" y="132" width="164" height="52" rx="11" fill="#121833"/>
+<rect x="478" y="132" width="164" height="52" rx="11" fill="rgba(63,185,80,0.10)" stroke="rgba(63,185,80,0.55)"/>
+<text x="492" y="153" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M1</text>
+<text x="492" y="171" font-size="13" font-weight="500" fill="#e6edf3">How We Got Here</text>
+<circle cx="626" cy="149" r="7" fill="#3fb950" opacity="0.18"/><circle cx="626" cy="149" r="4" fill="#3fb950"/>
+<circle cx="64" cy="234.0" r="9" fill="#0d1326" stroke="url(#spine)" stroke-width="2"/>
+<text x="64" y="237.5" font-size="9.5" font-weight="700" fill="#c9d1ff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">2</text>
+<text x="92" y="232.0" font-size="15" font-weight="600" fill="#e6edf3">Build the model</text>
+<rect x="92" y="241.0" width="58" height="17" rx="8.5" fill="rgba(88,166,255,0.14)" stroke="rgba(88,166,255,0.45)"/>
+<text x="121" y="253.0" font-size="10" fill="#79c0ff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">minigpt</text>
+<line x1="278" y1="234.0" x2="916.0" y2="234.0" stroke="rgba(255,255,255,0.10)" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+<rect x="300" y="208" width="164" height="52" rx="11" fill="#121833"/>
+<rect x="300" y="208" width="164" height="52" rx="11" fill="rgba(63,185,80,0.10)" stroke="rgba(63,185,80,0.55)"/>
+<text x="314" y="229" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M2</text>
+<text x="314" y="247" font-size="13" font-weight="500" fill="#e6edf3">Transformer Internals</text>
+<circle cx="448" cy="225" r="7" fill="#3fb950" opacity="0.18"/><circle cx="448" cy="225" r="4" fill="#3fb950"/>
+<rect x="478" y="208" width="164" height="52" rx="11" fill="#121833"/>
+<rect x="478" y="208" width="164" height="52" rx="11" fill="rgba(227,179,65,0.10)" stroke="rgba(227,179,65,0.60)"/>
+<text x="492" y="229" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M3</text>
+<text x="492" y="247" font-size="13" font-weight="500" fill="#e6edf3">Pretraining</text>
+<circle cx="626" cy="225" r="7" fill="#e3b341" opacity="0.18"/><circle cx="626" cy="225" r="4" fill="#e3b341"/>
+<rect x="656" y="208" width="164" height="52" rx="11" fill="#121833"/>
+<rect x="656" y="208" width="164" height="52" rx="11" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)"/>
+<text x="670" y="229" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M4</text>
+<text x="670" y="247" font-size="13" font-weight="500" fill="#e6edf3">Post-Training</text>
+<circle cx="804" cy="225" r="4" fill="none" stroke="#7d8590" stroke-width="1.5"/>
+<rect x="834" y="208" width="164" height="52" rx="11" fill="#121833"/>
+<rect x="834" y="208" width="164" height="52" rx="11" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)"/>
+<text x="848" y="229" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M5</text>
+<text x="848" y="247" font-size="13" font-weight="500" fill="#e6edf3">Inference Serving</text>
+<circle cx="982" cy="225" r="4" fill="none" stroke="#7d8590" stroke-width="1.5"/>
+<circle cx="64" cy="310.0" r="9" fill="#0d1326" stroke="url(#spine)" stroke-width="2"/>
+<text x="64" y="313.5" font-size="9.5" font-weight="700" fill="#c9d1ff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">3</text>
+<text x="92" y="308.0" font-size="15" font-weight="600" fill="#e6edf3">Reason, evaluate, act</text>
+<rect x="92" y="317.0" width="58" height="17" rx="8.5" fill="rgba(88,166,255,0.14)" stroke="rgba(88,166,255,0.45)"/>
+<text x="121" y="329.0" font-size="10" fill="#79c0ff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">minigpt</text>
+<line x1="278" y1="310.0" x2="916.0" y2="310.0" stroke="rgba(255,255,255,0.10)" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+<rect x="300" y="284" width="164" height="52" rx="11" fill="#121833"/>
+<rect x="300" y="284" width="164" height="52" rx="11" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)"/>
+<text x="314" y="305" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M6</text>
+<text x="314" y="323" font-size="13" font-weight="500" fill="#e6edf3">Reasoning</text>
+<circle cx="448" cy="301" r="4" fill="none" stroke="#7d8590" stroke-width="1.5"/>
+<rect x="478" y="284" width="164" height="52" rx="11" fill="#121833"/>
+<rect x="478" y="284" width="164" height="52" rx="11" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)"/>
+<text x="492" y="305" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M7</text>
+<text x="492" y="323" font-size="13" font-weight="500" fill="#e6edf3">Evaluation</text>
+<circle cx="626" cy="301" r="4" fill="none" stroke="#7d8590" stroke-width="1.5"/>
+<rect x="656" y="284" width="164" height="52" rx="11" fill="#121833"/>
+<rect x="656" y="284" width="164" height="52" rx="11" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)"/>
+<text x="670" y="305" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M8</text>
+<text x="670" y="323" font-size="13" font-weight="500" fill="#e6edf3">Agents</text>
+<circle cx="804" cy="301" r="4" fill="none" stroke="#7d8590" stroke-width="1.5"/>
+<rect x="834" y="284" width="164" height="52" rx="11" fill="#121833"/>
+<rect x="834" y="284" width="164" height="52" rx="11" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)"/>
+<text x="848" y="305" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M9</text>
+<text x="848" y="323" font-size="13" font-weight="500" fill="#e6edf3">Safety &amp; Security</text>
+<circle cx="982" cy="301" r="4" fill="none" stroke="#7d8590" stroke-width="1.5"/>
+<circle cx="64" cy="386.0" r="9" fill="#0d1326" stroke="url(#spine)" stroke-width="2"/>
+<text x="64" y="389.5" font-size="9.5" font-weight="700" fill="#c9d1ff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">4</text>
+<text x="92" y="391.0" font-size="15" font-weight="600" fill="#e6edf3">Build beyond it</text>
+<line x1="278" y1="386.0" x2="560.0" y2="386.0" stroke="rgba(255,255,255,0.10)" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+<rect x="300" y="360" width="164" height="52" rx="11" fill="#121833"/>
+<rect x="300" y="360" width="164" height="52" rx="11" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)"/>
+<text x="314" y="381" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M10</text>
+<text x="314" y="399" font-size="13" font-weight="500" fill="#e6edf3">Applied Systems</text>
+<circle cx="448" cy="377" r="4" fill="none" stroke="#7d8590" stroke-width="1.5"/>
+<rect x="478" y="360" width="164" height="52" rx="11" fill="#121833"/>
+<rect x="478" y="360" width="164" height="52" rx="11" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)"/>
+<text x="492" y="381" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M11</text>
+<text x="492" y="399" font-size="13" font-weight="500" fill="#e6edf3">Beyond LLMs</text>
+<circle cx="626" cy="377" r="4" fill="none" stroke="#7d8590" stroke-width="1.5"/>
+<circle cx="64" cy="462.0" r="9" fill="#0d1326" stroke="url(#spine)" stroke-width="2"/>
+<text x="64" y="465.5" font-size="9.5" font-weight="700" fill="#c9d1ff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">5</text>
+<text x="92" y="467.0" font-size="15" font-weight="600" fill="#e6edf3">The industry</text>
+<line x1="278" y1="462.0" x2="738.0" y2="462.0" stroke="rgba(255,255,255,0.10)" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+<rect x="300" y="436" width="164" height="52" rx="11" fill="#121833"/>
+<rect x="300" y="436" width="164" height="52" rx="11" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)"/>
+<text x="314" y="457" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M12</text>
+<text x="314" y="475" font-size="13" font-weight="500" fill="#e6edf3">Compute &amp; Economics</text>
+<circle cx="448" cy="453" r="4" fill="none" stroke="#7d8590" stroke-width="1.5"/>
+<rect x="478" y="436" width="164" height="52" rx="11" fill="#121833"/>
+<rect x="478" y="436" width="164" height="52" rx="11" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)"/>
+<text x="492" y="457" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M13</text>
+<text x="492" y="475" font-size="13" font-weight="500" fill="#e6edf3">Labs &amp; Ecosystem</text>
+<circle cx="626" cy="453" r="4" fill="none" stroke="#7d8590" stroke-width="1.5"/>
+<rect x="656" y="436" width="164" height="52" rx="11" fill="#121833"/>
+<rect x="656" y="436" width="164" height="52" rx="11" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)"/>
+<text x="670" y="457" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M14</text>
+<text x="670" y="475" font-size="13" font-weight="500" fill="#e6edf3">Startups</text>
+<circle cx="804" cy="453" r="4" fill="none" stroke="#7d8590" stroke-width="1.5"/>
+<circle cx="64" cy="538.0" r="9" fill="#0d1326" stroke="url(#spine)" stroke-width="2"/>
+<text x="64" y="541.5" font-size="9.5" font-weight="700" fill="#c9d1ff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">6</text>
+<text x="92" y="543.0" font-size="15" font-weight="600" fill="#e6edf3">Society &amp; the future</text>
+<line x1="278" y1="538.0" x2="738.0" y2="538.0" stroke="rgba(255,255,255,0.10)" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+<rect x="300" y="512" width="164" height="52" rx="11" fill="#121833"/>
+<rect x="300" y="512" width="164" height="52" rx="11" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)"/>
+<text x="314" y="533" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M15</text>
+<text x="314" y="551" font-size="13" font-weight="500" fill="#e6edf3">Society &amp; Policy</text>
+<circle cx="448" cy="529" r="4" fill="none" stroke="#7d8590" stroke-width="1.5"/>
+<rect x="478" y="512" width="164" height="52" rx="11" fill="#121833"/>
+<rect x="478" y="512" width="164" height="52" rx="11" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)"/>
+<text x="492" y="533" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M16</text>
+<text x="492" y="551" font-size="13" font-weight="500" fill="#e6edf3">AGI &amp; ASI</text>
+<circle cx="626" cy="529" r="4" fill="none" stroke="#7d8590" stroke-width="1.5"/>
+<rect x="656" y="512" width="164" height="52" rx="11" fill="#121833"/>
+<rect x="656" y="512" width="164" height="52" rx="11" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)"/>
+<text x="670" y="533" font-size="10.5" font-weight="600" fill="#8b95b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.5">M17</text>
+<text x="670" y="551" font-size="13" font-weight="500" fill="#e6edf3">Horizons</text>
+<circle cx="804" cy="529" r="4" fill="none" stroke="#7d8590" stroke-width="1.5"/>
+<g transform="translate(64 614) rotate(45)"><rect x="-8" y="-8" width="16" height="16" rx="3" fill="#a371f7"/></g>
+<circle cx="64" cy="614" r="16" fill="#a371f7" opacity="0.15"/>
+<text x="92" y="619" font-size="15" font-weight="600" fill="#d2a8ff">Depth spike</text>
+<text x="190" y="619" font-size="13" fill="#8b95b5">one module taken three times deeper, ending in a public result</text>
+<line x1="40" y1="646" x2="1000" y2="646" stroke="rgba(255,255,255,0.07)"/>
+<circle cx="46" cy="666" r="7" fill="#3fb950" opacity="0.18"/><circle cx="46" cy="666" r="4" fill="#3fb950"/>
+<text x="60" y="670.5" font-size="12" fill="#8b95b5">Done</text>
+<circle cx="120.4" cy="666" r="7" fill="#e3b341" opacity="0.18"/><circle cx="120.4" cy="666" r="4" fill="#e3b341"/>
+<text x="134.4" y="670.5" font-size="12" fill="#8b95b5">In progress</text>
+<circle cx="241.0" cy="666" r="4" fill="none" stroke="#7d8590" stroke-width="1.5"/>
+<text x="255.0" y="670.5" font-size="12" fill="#8b95b5">Written, not yet worked through</text>
+<rect x="487.6" y="657.5" width="58" height="17" rx="8.5" fill="rgba(88,166,255,0.14)" stroke="rgba(88,166,255,0.45)"/>
+<text x="516.6" y="669.5" font-size="10" fill="#79c0ff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">minigpt</text>
+<text x="555.6" y="670.5" font-size="12" fill="#8b95b5">extends one codebase</text>
+</svg>
