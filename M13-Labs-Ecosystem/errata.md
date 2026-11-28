@@ -1,4 +1,4 @@
-# AI 2026 — Errata
+# AI Glassbox — Errata
 
 Corrections to delivered chapters and repo docs, found by later modules. Each entry:
 where, what it says, what it should say, why, and who found it. Applied at the next

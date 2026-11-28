@@ -49,7 +49,7 @@ One folder per module, named `M<number>-<Topic>`.
   size. Most labs also have a lab guide (`README.md`) and a `WALKTHROUGH.md` that maps
   each function to the concept it implements.
 - **M0, M1 and M13–M17:** one chapter each, as a Markdown file. M13 also holds
-  `ai-2026-errata.md`, the corrections log for earlier chapters, and M17 holds
+  `errata.md`, the corrections log for earlier chapters, and M17 holds
   `M17-forecast-tracker.xlsx`.
 
 Datasets, checkpoints, run outputs and secrets are not in the repo; each lab guide
@@ -115,11 +115,11 @@ implemented).
 
 | # | Module | What it covers | Depth | Build |
 |---|---|---|---|---|
-| M0 | [The Landscape](M0-The-landcape/) | Every part of the field named and placed one level deep, so any paper, product, or headline can be located on a map | 2 | — |
-| M1 | [How We Got Here](M1-How-we-got-here/) | The history from the 1950s to now, and the recurring forces behind every breakthrough | 2 | — |
+| M0 | [The Landscape](M0-The-Landscape/) | Every part of the field named and placed one level deep, so any paper, product, or headline can be located on a map | 2 | — |
+| M1 | [How We Got Here](M1-How-We-Got-Here/) | The history from the 1950s to now, and the recurring forces behind every breakthrough | 2 | — |
 | M2 | [Transformer Internals](M2-Transformer-Internals/) | A working language model, tokeniser, and sampler built from scratch, plus the closed-form parameter and compute counts every later module uses | 5 | ✔ |
 | M3 | [Pretraining](M3-Pretraining/) | What a base model costs and why: data pipelines, scaling laws, training across many GPUs, keeping a run alive, extending context length | 5 | ✔ |
-| M4 | [Post-Training](M4-Post-train/) | Where most capability gains since 2023 came from: instruction tuning, preference optimisation, reinforcement learning with checkable rewards, training for tool use | 5 | ✔ |
+| M4 | [Post-Training](M4-Post-Training/) | Where most capability gains since 2023 came from: instruction tuning, preference optimisation, reinforcement learning with checkable rewards, training for tool use | 5 | ✔ |
 | M5 | [Inference Serving](M5-Inference-Serving/) | Why a model is expensive to run, turned into arithmetic: memory limits, batching, speculative decoding, quantisation, cost per million tokens | 5 | ✔ |
 | M6 | [Reasoning & Test-Time Compute](M6-Reasoning-Test-Time-Compute/) | Spending compute when answering rather than when training, and when a small model sampled many times beats a large one sampled once | 5 | ✔ |
 | M7 | [Evaluation](M7-Evaluation/) | How to tell whether a capability claim is real, including my own: what a benchmark score is made of, test leakage, confidence intervals | 4 | ✔ |
@@ -159,3 +159,11 @@ project, or a published measurement.
    exact commands, the expected output, and a pass/fail check.
 3. **Check understanding.** Short directed questions per module, then writing the
    module up from memory.
+
+---
+
+## Licence
+
+Code (`.py` and `.sh` files) is under the [MIT licence](LICENSE). The written content
+(chapters, lab guides, walkthroughs, diagrams) is under [CC BY 4.0](LICENSE-CONTENT.md):
+reuse it freely with credit.
