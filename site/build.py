@@ -446,7 +446,7 @@ def home_page(md: MarkdownIt, linker: Linker, phases, modules: list[Module]) -> 
     <div class="hero-text prose">{intro}</div>
     <div class="cta">
       <a class="btn primary" href="{first}">Start with M0</a>
-      <a class="btn" href="{build}">Jump to the build (M2)</a>
+      <a class="btn" href="{build}">Skip to the code (M2)</a>
     </div>
   </section>
   <section class="course">
