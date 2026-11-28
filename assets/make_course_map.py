@@ -1,6 +1,6 @@
 """Generate the AI Glassbox course map (assets/course-map.svg) shown in the README.
 
-To change a module's status, edit its entry in PHASES below, then run from the repo root:
+To change the layout or labels, edit PHASES below, then run from the repo root:
 
     python3 assets/make_course_map.py
 
@@ -14,37 +14,36 @@ from pathlib import Path
 
 DEFAULT_OUT = Path(__file__).with_name("course-map.svg")
 
-# status: done | wip | written
-PHASES: list[tuple[str, str | None, list[tuple[str, str, str]]]] = [
+PHASES: list[tuple[str, str | None, list[tuple[str, str]]]] = [
     ("Foundations", None, [
-        ("M0", "The Landscape", "done"),
-        ("M1", "How We Got Here", "done"),
+        ("M0", "The Landscape"),
+        ("M1", "How We Got Here"),
     ]),
     ("Build the model", "minigpt", [
-        ("M2", "Transformer Internals", "done"),
-        ("M3", "Pretraining", "wip"),
-        ("M4", "Post-Training", "written"),
-        ("M5", "Inference Serving", "written"),
+        ("M2", "Transformer Internals"),
+        ("M3", "Pretraining"),
+        ("M4", "Post-Training"),
+        ("M5", "Inference Serving"),
     ]),
     ("Reason, evaluate, act", "minigpt", [
-        ("M6", "Reasoning", "written"),
-        ("M7", "Evaluation", "written"),
-        ("M8", "Agents", "written"),
-        ("M9", "Safety & Security", "written"),
+        ("M6", "Reasoning"),
+        ("M7", "Evaluation"),
+        ("M8", "Agents"),
+        ("M9", "Safety & Security"),
     ]),
     ("Build beyond it", None, [
-        ("M10", "Applied Systems", "written"),
-        ("M11", "Beyond LLMs", "written"),
+        ("M10", "Applied Systems"),
+        ("M11", "Beyond LLMs"),
     ]),
     ("The industry", None, [
-        ("M12", "Compute & Economics", "written"),
-        ("M13", "Labs & Ecosystem", "written"),
-        ("M14", "Startups", "written"),
+        ("M12", "Compute & Economics"),
+        ("M13", "Labs & Ecosystem"),
+        ("M14", "Startups"),
     ]),
     ("Society & the future", None, [
-        ("M15", "Society & Policy", "written"),
-        ("M16", "AGI & ASI", "written"),
-        ("M17", "Horizons", "written"),
+        ("M15", "Society & Policy"),
+        ("M16", "AGI & ASI"),
+        ("M17", "Horizons"),
     ]),
 ]
 
@@ -58,21 +57,8 @@ CARD_GAP = 14
 ROW_H = 76
 TOP = 132
 
-STATUS = {
-    "done": {"dot": "#3fb950", "stroke": "rgba(63,185,80,0.55)", "fill": "rgba(63,185,80,0.10)"},
-    "wip": {"dot": "#e3b341", "stroke": "rgba(227,179,65,0.60)", "fill": "rgba(227,179,65,0.10)"},
-    "written": {"dot": "none", "stroke": "rgba(255,255,255,0.14)", "fill": "rgba(255,255,255,0.045)"},
-}
-
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-
-
-def status_dot(cx: float, cy: float, status: str) -> str:
-    if status == "written":
-        return f'<circle cx="{cx}" cy="{cy}" r="4" fill="none" stroke="#7d8590" stroke-width="1.5"/>'
-    return (f'<circle cx="{cx}" cy="{cy}" r="7" fill="{STATUS[status]["dot"]}" opacity="0.18"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="4" fill="{STATUS[status]["dot"]}"/>')
 
 
 def build() -> str:
@@ -123,15 +109,13 @@ def build() -> str:
         # connector from spine label area to cards
         a(f'<line x1="{CARD_X0 - 22}" y1="{cy}" x2="{CARD_X0 + (len(mods) - 1) * (CARD_W + CARD_GAP) + CARD_W / 2}" y2="{cy}" '
           f'stroke="rgba(255,255,255,0.10)" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>')
-        for j, (code, title, status) in enumerate(mods):
+        for j, (code, title) in enumerate(mods):
             x = CARD_X0 + j * (CARD_W + CARD_GAP)
-            s = STATUS[status]
             a(f'<rect x="{x}" y="{y}" width="{CARD_W}" height="{CARD_H}" rx="11" fill="#121833"/>')
-            a(f'<rect x="{x}" y="{y}" width="{CARD_W}" height="{CARD_H}" rx="11" fill="{s["fill"]}" stroke="{s["stroke"]}"/>')
+            a(f'<rect x="{x}" y="{y}" width="{CARD_W}" height="{CARD_H}" rx="11" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)"/>')
             a(f'<text x="{x + 14}" y="{y + 21}" font-size="10.5" font-weight="600" fill="#8b95b5" '
               f'font-family="{MONO}" letter-spacing="0.5">{code}</text>')
             a(f'<text x="{x + 14}" y="{y + 39}" font-size="13" font-weight="500" fill="#e6edf3">{escape(title)}</text>')
-            a(status_dot(x + CARD_W - 16, y + 17, status))
 
     # depth spike
     a(f'<g transform="translate({SPINE_X} {spike_y + 18}) rotate(45)">'
@@ -144,10 +128,6 @@ def build() -> str:
     # legend
     a(f'<line x1="40" y1="{legend_y - 14}" x2="{W - 40}" y2="{legend_y - 14}" stroke="rgba(255,255,255,0.07)"/>')
     lx = 40
-    for status, label in (("done", "Done"), ("wip", "In progress"), ("written", "Written, not yet worked through")):
-        a(status_dot(lx + 6, legend_y + 6, status))
-        a(f'<text x="{lx + 20}" y="{legend_y + 10.5}" font-size="12" fill="#8b95b5">{label}</text>')
-        lx += 20 + len(label) * 6.6 + 28
     a(f'<rect x="{lx}" y="{legend_y - 2.5}" width="58" height="17" rx="8.5" fill="rgba(88,166,255,0.14)" stroke="rgba(88,166,255,0.45)"/>')
     a(f'<text x="{lx + 29}" y="{legend_y + 9.5}" font-size="10" fill="#79c0ff" text-anchor="middle" font-family="{MONO}">minigpt</text>')
     a(f'<text x="{lx + 68}" y="{legend_y + 10.5}" font-size="12" fill="#8b95b5">extends one codebase</text>')

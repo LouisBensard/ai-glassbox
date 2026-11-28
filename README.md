@@ -113,29 +113,28 @@ stage needs.
 
 **Build** marks the modules that add to the code. **Depth** is the deepest level of
 technical detail the module reaches, from 1 (named and placed) to 5 (derived and
-implemented). **Status:** ✅ done, 🔄 in progress, 📝 chapter and code written but not
-yet worked through.
+implemented).
 
-| # | Module | What it covers | Depth | Build | Status |
-|---|---|---|---|---|---|
-| M0 | The Landscape | Every part of the field named and placed one level deep, so any paper, product, or headline can be located on a map | 2 | — | ✅ Done |
-| M1 | How We Got Here | The history from the 1950s to now, and the recurring forces behind every breakthrough | 2 | — | ✅ Done |
-| M2 | [Transformer Internals](M2-Transformer-Internals/) | A working language model, tokeniser, and sampler built from scratch, plus the closed-form parameter and compute counts every later module uses | 5 | ✔ | ✅ Done |
-| M3 | [Pretraining](M3-Pretraining/) | What a base model costs and why: data pipelines, scaling laws, training across many GPUs, keeping a run alive, extending context length | 5 | ✔ | 🔄 In progress |
-| M4 | [Post-Training](M4-Post-train/) | Where most capability gains since 2023 came from: instruction tuning, preference optimisation, reinforcement learning with checkable rewards, training for tool use | 5 | ✔ | 📝 Written |
-| M5 | [Inference Serving](M5-Inference-Serving/) | Why a model is expensive to run, turned into arithmetic: memory limits, batching, speculative decoding, quantisation, cost per million tokens | 5 | ✔ | 📝 Written |
-| M6 | [Reasoning & Test-Time Compute](M6-Reasoning-Test-Time-Compute/) | Spending compute when answering rather than when training, and when a small model sampled many times beats a large one sampled once | 5 | ✔ | 📝 Written |
-| M7 | [Evaluation](M7-Evaluation/) | How to tell whether a capability claim is real, including my own: what a benchmark score is made of, test leakage, confidence intervals | 4 | ✔ | 📝 Written |
-| M8 | [Agents](M8-Agents/) | What actually works versus what only demos; why errors compound over many steps; a harness built and measured | 4 | ✔ | 📝 Written |
-| M9 | [Safety, Alignment & Security](M9-Safety-Alignment-Security/) | What is known about model internals, the documented incident record, and the security controls agents need, built and tested | 2–4 | ✔ | 📝 Written |
-| M10 | [Applied Systems](M10-Applied-Systems/) | Choosing between prompting, retrieval, fine-tuning, and agents, then building one complete application from bought components | 3 | Separate app | 📝 Written |
-| M11 | [Beyond LLMs](M11-Beyond-LLMs/) | Image and video generation (derived in full), vision-language models, speech, robotics, autonomous vehicles, AI for science | 2–4 | Optional | 📝 Written |
-| M12 | [Compute, Datacenters & Economics](M12-Compute-Economics/) | Why compute and capital explain more of the field than any architecture choice; a cost model for a GPU-hour | 1 | Spreadsheet | 📝 Written |
-| M13 | [Labs & the Ecosystem](M13-Labs-Ecosystem/) | Who builds what, how the labs differ technically, and how a frontier lab is organised | 1 | — | 📝 Written |
-| M14 | [Startups & White Space](M14-Startups-White-Space/) | Where a new company could be built, derived from adoption data with an explicit filter | 1 | — | 📝 Written |
-| M15 | [Society & Policy](M15-Society-Policy/) | Regulation, copyright, labour effects, and the human factors that change product design | 1 | — | 📝 Written |
-| M16 | [AGI & ASI](M16-AGI-ASI/) | The competing definitions, what the evidence says, and what would change the picture | 2 | — | 📝 Written |
-| M17 | [Horizons: 1, 5, 10 Years](M17-Horizons/) | Falsifiable forecasts with dates, thresholds, and indicators to track | 2 | — | 📝 Written |
+| # | Module | What it covers | Depth | Build |
+|---|---|---|---|---|
+| M0 | The Landscape | Every part of the field named and placed one level deep, so any paper, product, or headline can be located on a map | 2 | — |
+| M1 | How We Got Here | The history from the 1950s to now, and the recurring forces behind every breakthrough | 2 | — |
+| M2 | [Transformer Internals](M2-Transformer-Internals/) | A working language model, tokeniser, and sampler built from scratch, plus the closed-form parameter and compute counts every later module uses | 5 | ✔ |
+| M3 | [Pretraining](M3-Pretraining/) | What a base model costs and why: data pipelines, scaling laws, training across many GPUs, keeping a run alive, extending context length | 5 | ✔ |
+| M4 | [Post-Training](M4-Post-train/) | Where most capability gains since 2023 came from: instruction tuning, preference optimisation, reinforcement learning with checkable rewards, training for tool use | 5 | ✔ |
+| M5 | [Inference Serving](M5-Inference-Serving/) | Why a model is expensive to run, turned into arithmetic: memory limits, batching, speculative decoding, quantisation, cost per million tokens | 5 | ✔ |
+| M6 | [Reasoning & Test-Time Compute](M6-Reasoning-Test-Time-Compute/) | Spending compute when answering rather than when training, and when a small model sampled many times beats a large one sampled once | 5 | ✔ |
+| M7 | [Evaluation](M7-Evaluation/) | How to tell whether a capability claim is real, including my own: what a benchmark score is made of, test leakage, confidence intervals | 4 | ✔ |
+| M8 | [Agents](M8-Agents/) | What actually works versus what only demos; why errors compound over many steps; a harness built and measured | 4 | ✔ |
+| M9 | [Safety, Alignment & Security](M9-Safety-Alignment-Security/) | What is known about model internals, the documented incident record, and the security controls agents need, built and tested | 2–4 | ✔ |
+| M10 | [Applied Systems](M10-Applied-Systems/) | Choosing between prompting, retrieval, fine-tuning, and agents, then building one complete application from bought components | 3 | Separate app |
+| M11 | [Beyond LLMs](M11-Beyond-LLMs/) | Image and video generation (derived in full), vision-language models, speech, robotics, autonomous vehicles, AI for science | 2–4 | Optional |
+| M12 | [Compute, Datacenters & Economics](M12-Compute-Economics/) | Why compute and capital explain more of the field than any architecture choice; a cost model for a GPU-hour | 1 | Spreadsheet |
+| M13 | [Labs & the Ecosystem](M13-Labs-Ecosystem/) | Who builds what, how the labs differ technically, and how a frontier lab is organised | 1 | — |
+| M14 | [Startups & White Space](M14-Startups-White-Space/) | Where a new company could be built, derived from adoption data with an explicit filter | 1 | — |
+| M15 | [Society & Policy](M15-Society-Policy/) | Regulation, copyright, labour effects, and the human factors that change product design | 1 | — |
+| M16 | [AGI & ASI](M16-AGI-ASI/) | The competing definitions, what the evidence says, and what would change the picture | 2 | — |
+| M17 | [Horizons: 1, 5, 10 Years](M17-Horizons/) | Falsifiable forecasts with dates, thresholds, and indicators to track | 2 | — |
 
 **After M17 — the depth spike.** One module taken three times deeper than the course
 requires, ending in a public result: a reproduced paper, a contribution to an open
@@ -145,12 +144,10 @@ project, or a published measurement.
 
 ## Results
 
-*(Filled in as modules complete.)*
-
 | Module | Result |
 |---|---|
 | M2 | |
-| M3 | [Scaling law fitted from four runs; predicted vs. measured loss of the fifth run:](M3-Pretraining/) |
+| M3 | Scaling law fitted from four runs; predicted vs. measured loss of the fifth run: |
 | … | |
 
 ---
