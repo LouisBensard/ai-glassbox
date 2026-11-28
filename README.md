@@ -9,7 +9,7 @@ from scratch at a small scale, carry it through every stage a frontier model goe
 through, and learn the ecosystem around it. Small enough to run on a laptop and one
 rented GPU, so nothing stays abstract. Every mechanism in it is the same one the
 largest models use; what separates them is scale. This repo holds all of it: the
-code, the study chapters, and the results.
+study chapters and the code for every module.
 
 ## Course map
 
@@ -67,6 +67,7 @@ notes. Each module's code ships with a `WALKTHROUGH.md` that maps every function
 the concept it implements, because the point is understanding the code, not just
 having it.
 
+---
 
 ## The build: one model, eight modules
 
@@ -109,7 +110,8 @@ stage needs.
 
 ## All 18 modules
 
-**Build** marks the modules that add to the code. **Depth** is the deepest level of
+**Build** marks the modules that add to the `minigpt` code; M10–M12 have their own
+separate code. **Depth** is the deepest level of
 technical detail the module reaches, from 1 (named and placed) to 5 (derived and
 implemented).
 
@@ -126,8 +128,8 @@ implemented).
 | M8 | [Agents](M8-Agents/) | What actually works versus what only demos; why errors compound over many steps; a harness built and measured | 4 | ✔ |
 | M9 | [Safety, Alignment & Security](M9-Safety-Alignment-Security/) | What is known about model internals, the documented incident record, and the security controls agents need, built and tested | 2–4 | ✔ |
 | M10 | [Applied Systems](M10-Applied-Systems/) | Choosing between prompting, retrieval, fine-tuning, and agents, then building one complete application from bought components | 3 | Separate app |
-| M11 | [Beyond LLMs](M11-Beyond-LLMs/) | Image and video generation (derived in full), vision-language models, speech, robotics, autonomous vehicles, AI for science | 2–4 | Optional |
-| M12 | [Compute, Datacenters & Economics](M12-Compute-Economics/) | Why compute and capital explain more of the field than any architecture choice; a cost model for a GPU-hour | 1 | Spreadsheet |
+| M11 | [Beyond LLMs](M11-Beyond-LLMs/) | Image and video generation (derived in full), vision-language models, speech, robotics, autonomous vehicles, AI for science | 2–4 | Separate code |
+| M12 | [Compute, Datacenters & Economics](M12-Compute-Economics/) | Why compute and capital explain more of the field than any architecture choice; a cost model for a GPU-hour | 1 | Separate code |
 | M13 | [Labs & the Ecosystem](M13-Labs-Ecosystem/) | Who builds what, how the labs differ technically, and how a frontier lab is organised | 1 | — |
 | M14 | [Startups & White Space](M14-Startups-White-Space/) | Where a new company could be built, derived from adoption data with an explicit filter | 1 | — |
 | M15 | [Society & Policy](M15-Society-Policy/) | Regulation, copyright, labour effects, and the human factors that change product design | 1 | — |
@@ -137,16 +139,6 @@ implemented).
 **After M17 — the depth spike.** One module taken three times deeper than the course
 requires, ending in a public result: a reproduced paper, a contribution to an open
 project, or a published measurement.
-
----
-
-## Results
-
-| Module | Result |
-|---|---|
-| M2 | |
-| M3 | Scaling law fitted from four runs; predicted vs. measured loss of the fifth run: |
-| … | |
 
 ---
 
