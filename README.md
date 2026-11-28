@@ -1,4 +1,4 @@
-# AI 2026 — learning the field by building it
+# AI Glassbox — learning the field by building it
 
 In 2026, AI is in everything I use and everything I build. Most of it is a black box
 to most of the people relying on it. I wanted to stop taking it on faith.
