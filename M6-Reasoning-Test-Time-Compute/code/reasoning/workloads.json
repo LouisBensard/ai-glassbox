@@ -1,0 +1,30 @@
+{
+  "_about": "M6 Stage 9 (chapter step 22). A workload fixes what a right answer is worth (value_usd), how much worse a wrong one is (lambda), the end-to-end latency budget on the Mac, which checks exist, and what they cost. W0 is the chapter's worked example; W1-W3 are exercise 3's. Compute is priced at the H100 rate of chapter step 3 (M5 step 36); latency at M5's Mac estimates (7 us per launch, 4.0e12 FLOP/s, 273 GB/s).",
+  "toy_models": {
+    "_about": "Declared, not measured (chapter steps 10, 12, 17): per-problem success rates at the quantiles of a Beta distribution, paired by rank; the vote's systematic wrong answer has share 0.4(1 - p); the learned verifier scores right attempts N(+1,1), wrong N(-1,1), 2% of wrong N(+2,1). It is trained on R110's attempts, so only R110 may use it.",
+    "R110": {"config": "s110m", "beta": [0.5, 1.5], "P": 14, "O": 18, "vote_top_wrong": 0.4,
+             "learned_verifier": {"mu_right": 1.0, "mu_wrong": -1.0, "mu_conv": 2.0, "frac_conv": 0.02}},
+    "R15": {"config": "s15m", "beta": [0.3, 2.7], "P": 14, "O": 18, "vote_top_wrong": 0.4}
+  },
+  "workloads": {
+    "W0": {"name": "live answers", "lambda": 1.0, "latency_s": 0.150, "value_usd": 1.0,
+           "key": false, "checker": {"q": 0.05, "r": 0.0, "cost_usd": 0.0}, "learned_verifier": true,
+           "about": "A person waits; a wrong answer costs as much as a right one gains. The chapter's step 22."},
+    "W1": {"name": "drafting assistant", "lambda": 0.1, "latency_s": 0.300, "value_usd": 1.0,
+           "key": false, "checker": {"q": 0.05, "r": 0.0, "cost_usd": 0.0}, "learned_verifier": true,
+           "about": "Suggestions a person reviews before use: a wrong one costs a glance, a tenth of a right one's value."},
+    "W2": {"name": "high-stakes answers", "lambda": 9.0, "latency_s": 2.0, "value_usd": 1.0,
+           "key": false, "checker": {"q": 0.05, "r": 0.0, "cost_usd": 0.0}, "learned_verifier": true,
+           "about": "A wrong answer is nine times worse than no answer; two seconds are allowed."},
+    "W3": {"name": "metered batch", "lambda": 0.5, "latency_s": 1.0, "value_usd": 1e-7,
+           "key": false, "checker": {"q": 0.05, "r": 0.0, "cost_usd": 0.0}, "learned_verifier": true,
+           "about": "Each right answer is worth a tenth of a microdollar, so compute at the H100 rate binds; one second allowed."}
+  },
+  "priced_pair": {
+    "_about": "Chapter step 21's illustration: list prices checked 2026-11-13 (per million tokens); success rates and token counts are declared, not measured.",
+    "checked": "2026-11-13",
+    "big": {"name": "Claude Opus 5.5", "input_per_m": 4.0, "output_per_m": 20.0, "output_tokens": 2000, "p": 0.50},
+    "small": {"name": "Claude Haiku 5.5", "input_per_m": 0.10, "output_per_m": 0.50, "output_tokens": 3000, "p": 0.10},
+    "prompt_tokens": 3000, "check_cost_usd": 0.0005, "check_q": 0.05
+  }
+}

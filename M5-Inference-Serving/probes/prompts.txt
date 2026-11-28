@@ -1,0 +1,24 @@
+# minigpt probe set — introduced in M3 (chapter step 28), UNCHANGED through M7.
+# Tab-separated: id, family, prompt, expected.  \n in a prompt is a newline.
+# 'expected' is filled only where an answer is exactly checkable; M7 scores it, M3-M6 read by eye.
+# Later modules may wrap a prompt in a chat template; they never edit the text.
+C1	continuation	The water cycle begins when	
+C2	continuation	Photosynthesis is the process by which	
+C3	continuation	In 1969, two astronauts	
+C4	continuation	The three states of matter are	
+C5	continuation	Once upon a time, in a small village,	
+A1	arithmetic	Question: What is 7 + 5 - 3?\nAnswer:	9
+A2	arithmetic	Question: What is 4 times 3, plus 2?\nAnswer:	14
+A3	arithmetic	Question: Tom has 12 apples. He gives away 5 and then buys 3 more. How many apples does he have?\nAnswer:	10
+A4	arithmetic	Question: What is (9 - 4) times 6?\nAnswer:	30
+A5	arithmetic	Question: A book costs 8 dollars. How much do 3 books and a 5 dollar pen cost together?\nAnswer:	29
+I1	instruction	Instruction: List three primary colors.\nResponse:	
+I2	instruction	Instruction: Write one sentence about the ocean.\nResponse:	
+I3	instruction	Instruction: Translate the word 'thank you' into French.\nResponse:	merci
+I4	instruction	Instruction: Give the opposite of the word 'hot'.\nResponse:	cold
+I5	instruction	Instruction: Explain in one sentence why the sky is blue.\nResponse:	
+F1	format	Answer with only yes or no. Is the sun a star?\nAnswer:	yes
+F2	format	Reply in JSON with the keys "name" and "age" for a 30-year-old named Ana.\nJSON:	
+F3	format	Write the numbers from 1 to 5, separated by commas:	1, 2, 3, 4, 5
+F4	format	Answer in exactly one word. What color is grass?\nAnswer:	green
+F5	format	Write a list of two fruits, each on its own line starting with '- ':\n	

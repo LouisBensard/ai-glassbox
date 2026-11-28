@@ -1,0 +1,13 @@
+{
+  "_note": "Dated list prices used by bench/cost.py and chapter step 36. Re-check before relying on them; prices change.",
+  "rental_per_hour": {
+    "H100 SXM (DeepInfra dedicated)": {"usd": 2.90, "checked": "2026-10-26", "source": "DeepInfra pricing page"},
+    "H200 (DeepInfra dedicated)": {"usd": 3.49, "checked": "2026-10-26", "source": "DeepInfra pricing page"},
+    "B200 (DeepInfra dedicated)": {"usd": 4.89, "checked": "2026-10-26", "source": "DeepInfra pricing page"}
+  },
+  "api_per_million_tokens": {
+    "Claude Sonnet 5.5": {"input": 2.00, "output": 10.00, "cache_read": 0.10, "checked": "2026-10-26", "source": "Claude API pricing page"},
+    "Llama-3.1-8B-Instruct-Turbo (DeepInfra)": {"input": 0.02, "output": 0.04, "checked": "2026-10-26", "source": "DeepInfra pricing page"},
+    "Llama-3.3-70B-Instruct-Turbo (DeepInfra)": {"input": 0.10, "output": 0.32, "checked": "2026-10-26", "source": "DeepInfra pricing page"}
+  }
+}

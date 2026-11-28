@@ -1,0 +1,9 @@
+[project]
+name = "minidiffusion"
+version = "0.1.0"
+description = "M11 build: diffusion and flow matching from the two-picture toy to MNIST"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

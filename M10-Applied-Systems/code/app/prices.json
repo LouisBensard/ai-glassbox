@@ -1,0 +1,52 @@
+{
+  "checked": "2026-11-14",
+  "unit": "US dollars per million tokens, unless a field says otherwise",
+  "models": {
+    "claude-haiku-5-5": {
+      "input": 0.10, "output": 0.50, "cache_read": 0.01, "cache_write_5m": 0.125, "cache_write_1h": 0.20,
+      "long_context": {"above_prompt_tokens": 100000, "input": 0.50, "output": 2.50, "cache_read": 0.05,
+                       "cache_write_5m": 0.625, "cache_write_1h": 1.00},
+      "window_tokens": 1000000,
+      "min_cacheable_prefix": 512,
+      "source": "Anthropic pricing documentation, https://platform.claude.com/docs/en/about-claude/pricing; minimum cacheable prefix from the Amazon Bedrock prompt-caching table",
+      "label": "Interested party: Anthropic"
+    },
+    "claude-sonnet-5-5": {
+      "input": 2.00, "output": 10.00, "cache_read": 0.10, "cache_write_5m": 2.50,
+      "source": "Anthropic pricing documentation; 5-minute write = 1.25 x input, as in M8's agent/models.py",
+      "label": "Interested party: Anthropic"
+    },
+    "claude-opus-5-5": {
+      "input": 4.00, "output": 20.00, "cache_read": 0.20, "cache_write_5m": 5.00,
+      "source": "Anthropic pricing documentation for input and output; cache prices from M8's multipliers (read 0.05 x, 5-minute write 1.25 x input)",
+      "label": "Interested party: Anthropic"
+    }
+  },
+  "batch_discount": 0.5,
+  "search_service": {
+    "provider": "Voyage AI",
+    "embed": 0.06, "embed_large": 0.12, "rerank": 0.05,
+    "rerank_billing": "(query tokens x documents) + document tokens",
+    "free_tokens": 200000000,
+    "source": "https://docs.voyageai.com/docs/pricing"
+  },
+  "hardware": {
+    "rented_h100_per_hour": 2.90,
+    "hours_per_month": 730,
+    "source": "M5: one provider's list price",
+    "always_on_small_server_per_month": {"value": 40, "range": [20, 80], "label": "ESTIMATE",
+                                         "note": "chapter step 43: tens of dollars a month; declared, not looked up"}
+  },
+  "people": {
+    "engineering_hour": {"value": 150, "range": [100, 250], "label": "ESTIMATE"}
+  },
+  "fine_tuning_market": {
+    "checked": "2026-11-14",
+    "note": "chapter step 34's table; changes often, check before relying on it",
+    "anthropic_api": "no fine-tuning",
+    "amazon_bedrock": "supervised tuning of Amazon Nova and Meta Llama 3.x; reinforcement fine-tuning of Nova 2 Lite, Qwen3-32B and gpt-oss-20b; Claude 3 Haiku tuning ended with that model (end of life 10 Sep 2026 in most regions)",
+    "google_vertex": "supervised (adapter), preference and reinforcement tuning of Gemini 3.5 Flash, 3.5 Flash-Lite, 3.1 Flash-Lite, 2.5 Pro / Flash / Flash-Lite",
+    "openai": "self-serve fine-tuning winding down: notice 7 May 2026; new jobs restricted from 6 Jan 2027",
+    "open_weights": "anything else: own hardware or a host (the build tunes Qwen3-0.6B, Apache 2.0)"
+  }
+}

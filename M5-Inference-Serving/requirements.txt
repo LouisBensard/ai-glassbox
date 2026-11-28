@@ -1,0 +1,7 @@
+# Executed in-container with these exact versions (M2: Python 3.12.3; M3: Python 3.13.17, CPU).
+# M4 and M5 executed on Python 3.13.17 with torch 2.14.1, numpy 2.5.3 (CPU). M5 adds no package.
+torch==2.14.0       # M3 container executed 2.14.1; both work
+numpy==2.4.4        # M3 container executed 2.5.3; both work
+pytest==9.1.1
+pyarrow==26.0.0     # new in M3: streaming the FineWeb-Edu parquet shards
+matplotlib==3.11.2  # new in M3: scaling.py's figure (the fit runs without it)

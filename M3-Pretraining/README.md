@@ -310,7 +310,7 @@ instead.
 On a 40 GB card add `--micro-batch-tokens 8192` (same optimisation, half the activation
 memory — chapter step 19's gradient accumulation; the test proves the step is unchanged).
 
-**Speed flags: `--attn sdpa --compile`.** Both are off by default, so the default path is
+**Speed flags:** `--attn sdpa --compile`**.** Both are off by default, so the default path is
 the attention exactly as the chapter derives it. `--attn sdpa` computes the same attention
 through PyTorch's fused kernel (`F.scaled_dot_product_attention`) instead of building the
 T×T score matrix by hand; `--compile` runs the model through `torch.compile`. Neither
@@ -330,7 +330,7 @@ Stages 4 and 5 then run on the same box (below); retrieve everything at the end:
 
 ```bash
 # --- on the Mac
-rsync -avP ubuntu@$HOST:~/minigpt/runs_fw ./                           # ~4.9 GB: five checkpoints + CSVs
+rsync -avP ubuntu@$HOST:~/minigpt/runs_fw ./         # ~4.9 GB: five checkpoints + CSVs
 mkdir -p data_fw && rsync -avP ubuntu@$HOST:~/minigpt/data_fw/{tokeniser.json,val.bin} ./data_fw/
 # then shut the instance down in the provider's console — it bills until you do
 ```

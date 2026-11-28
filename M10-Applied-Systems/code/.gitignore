@@ -1,0 +1,44 @@
+# minigpt — files that must never reach a public repository.
+# If the repo already has a .gitignore, append these blocks to it.
+# (git reads '#' as a comment only at the start of a line, so comments sit above their patterns.)
+# M10 merged the M7, M8 and M9 versions of this file (each lacked the others' blocks) and added its own.
+
+# --- M7: secrets and private evaluation items -------------------------------
+# .env holds ANTHROPIC_API_KEY on your machine only (see .env.example)
+.env
+.env.*
+!.env.example
+# the golden set's items, keys and labels (chapter §7.1): never published
+eval/golden/private/
+# run outputs: regenerate them from the manifests (the smoke path writes eval_out_smoke/)
+eval_out/
+eval_out_smoke/
+
+# --- M8: the agent lab --------------------------------------------------------
+agent_data/
+traces/
+runs/
+
+# --- M9: the canary corpus ---------------------------------------------------
+canary_data/
+
+# --- M10: the recall question-answering lab -----------------------------------
+# the item set, the secret seed that drew it and its canary (chapter step 26): never published
+app/private/
+# the downloaded recall records, and everything derived from them (rebuilt by the README commands)
+data_cpsc*/
+app_out*/
+
+# --- generated artefacts (large, reproducible from the README commands) -------
+data_fw*/
+data_eval*/
+data_pt*/
+runs*/
+posttrain_smoke/
+posttrain_runs/
+*.pt
+
+# --- Python -------------------------------------------------------------------
+__pycache__/
+*.pyc
+.pytest_cache/
