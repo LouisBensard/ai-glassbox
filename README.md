@@ -42,21 +42,19 @@ to derive any cost, explain any design choice, and judge any claim.
 
 ## What's in this repo
 
-One folder per module, named `M<number>-<Topic>`. M0 and M1 are reading only and have
-no folder.
+One folder per module, named `M<number>-<Topic>`.
 
-- **M2–M5:** the `minigpt` code sits at the folder root. `README.md` is the lab guide,
-  `WALKTHROUGH.md` maps each function to the concept it implements, `tests/` holds the
-  unit tests, and `run_smoke.sh` runs every stage at a tiny size.
-- **M6–M12:** the study chapter is in `chapter/` (M8 keeps it at the folder root) and
-  the lab is in `code/`, with its own guide, walkthrough, tests and smoke script.
-- **M13–M17:** one chapter each, as a Markdown file. M13 also holds
+- **M2–M12:** the study chapter is in `chapter/` and the lab is in `code/`: the code,
+  its unit tests in `tests/`, and `run_smoke.sh`, which runs every stage at a tiny
+  size. Most labs also have a lab guide (`README.md`) and a `WALKTHROUGH.md` that maps
+  each function to the concept it implements.
+- **M0, M1 and M13–M17:** one chapter each, as a Markdown file. M13 also holds
   `ai-2026-errata.md`, the corrections log for earlier chapters, and M17 holds
   `M17-forecast-tracker.xlsx`.
 
 Datasets, checkpoints, run outputs and secrets are not in the repo; each lab guide
 has the commands that rebuild the data and outputs. The exception is the M3 results in
-`M3-Pretraining/runs_fw/` (the run CSVs, `prediction.json` and `scaling.png`).
+`M3-Pretraining/code/runs_fw/` (the run CSVs, `prediction.json` and `scaling.png`).
 
 ---
 
@@ -117,8 +115,8 @@ implemented).
 
 | # | Module | What it covers | Depth | Build |
 |---|---|---|---|---|
-| M0 | The Landscape | Every part of the field named and placed one level deep, so any paper, product, or headline can be located on a map | 2 | — |
-| M1 | How We Got Here | The history from the 1950s to now, and the recurring forces behind every breakthrough | 2 | — |
+| M0 | [The Landscape](M0-The-landcape/) | Every part of the field named and placed one level deep, so any paper, product, or headline can be located on a map | 2 | — |
+| M1 | [How We Got Here](M1-How-we-got-here/) | The history from the 1950s to now, and the recurring forces behind every breakthrough | 2 | — |
 | M2 | [Transformer Internals](M2-Transformer-Internals/) | A working language model, tokeniser, and sampler built from scratch, plus the closed-form parameter and compute counts every later module uses | 5 | ✔ |
 | M3 | [Pretraining](M3-Pretraining/) | What a base model costs and why: data pipelines, scaling laws, training across many GPUs, keeping a run alive, extending context length | 5 | ✔ |
 | M4 | [Post-Training](M4-Post-train/) | Where most capability gains since 2023 came from: instruction tuning, preference optimisation, reinforcement learning with checkable rewards, training for tool use | 5 | ✔ |
